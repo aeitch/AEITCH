@@ -21,7 +21,7 @@ export const StatCards: React.FC<StatCardsProps> = ({
   const currentTheme = themes[activeIndex] ?? themes[0];
 
   return (
-    <div className="flex flex-row items-center gap-2 tablet:gap-2.5 desktop:gap-3 w-full max-w-[340px] sm:max-w-[380px] desktop:w-[600px] desktop:max-w-[620px] h-[72px] sm:h-[80px] tablet:h-[88px] desktop:h-[96px] overflow-visible mx-auto desktop:mx-0">
+    <div className="flex flex-row items-center gap-2 tablet:gap-2.5 desktop:gap-3 w-full max-w-[340px] sm:max-w-[380px] desktop:flex-1 desktop:max-w-[600px] h-[72px] sm:h-[80px] tablet:h-[88px] desktop:h-[96px] overflow-visible mx-auto desktop:mx-0">
       {stats.map((item, idx) => {
         const isActive = idx === activeIndex;
 

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 interface ServiceCardProps {
@@ -9,6 +9,7 @@ interface ServiceCardProps {
     deliverables: string[];
     accentColor: string;
     iconPath: string;
+    videoSrc: string;
   };
 }
 
@@ -41,6 +42,26 @@ const DELIVERABLE_STAGGER = {
 export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
   const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const card = cardRef.current;
+    if (!video || !card || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else if (!video.paused) {
+          video.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
 
   // Mouse tracking for glow effect
   const mouseX = useMotionValue(50);
@@ -109,40 +130,33 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
 
       {/* Card Content */}
       <div className="relative z-10 p-5 sm:p-7 desktop:p-8 flex flex-col h-full">
-        {/* Icon Container */}
+        {/* Service 3D Element Container */}
         <motion.div
-          className="w-12 h-12 sm:w-14 sm:h-14 desktop:w-16 desktop:h-16 rounded-xl flex items-center justify-center mb-4 sm:mb-6"
+          className="relative w-14 h-14 sm:w-16 sm:h-16 desktop:w-[76px] desktop:h-[76px] rounded-2xl flex items-center justify-center mb-4 sm:mb-6 overflow-hidden"
           style={{
-            background: `linear-gradient(135deg, ${service.accentColor}20 0%, ${service.accentColor}08 100%)`,
+            background: `radial-gradient(circle at 50% 50%, ${service.accentColor}22 0%, rgba(0, 0, 0, 0.85) 75%)`,
             border: `1px solid ${service.accentColor}30`,
           }}
           animate={{
             boxShadow: isHovered
-              ? `0 0 40px ${service.accentColor}40, 0 0 20px ${service.accentColor}25, inset 0 0 20px ${service.accentColor}15`
-              : `0 0 0px ${service.accentColor}00`,
-            scale: isHovered ? 1.08 : 1,
+              ? `0 0 36px ${service.accentColor}35, inset 0 0 18px ${service.accentColor}18`
+              : `0 0 14px ${service.accentColor}12`,
+            scale: isHovered ? 1.06 : 1,
           }}
-          transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+          transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
         >
-          <motion.svg
-            className="w-6 h-6 sm:w-7 sm:h-7 desktop:w-8 desktop:h-8"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke={service.accentColor}
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            animate={{
-              scale: isHovered ? 1.15 : 1,
-              rotate: isHovered ? [0, -3, 3, 0] : 0,
-            }}
-            transition={{
-              scale: { duration: 0.3, ease: [0.4, 0, 0.2, 1] },
-              rotate: { duration: 0.6, ease: [0.4, 0, 0.2, 1] },
-            }}
-          >
-            <path d={service.iconPath} />
-          </motion.svg>
+          <video
+            ref={videoRef}
+            src={service.videoSrc}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            className="w-[90%] h-[90%] object-contain pointer-events-none"
+            style={{ mixBlendMode: 'screen' }}
+          />
         </motion.div>
 
         {/* Title */}

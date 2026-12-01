@@ -5,6 +5,7 @@ export interface Service {
   deliverables: string[];
   accentColor: string;
   iconPath: string;
+  videoSrc: string;
 }
 
 export interface ServicesContentData {
@@ -34,6 +35,7 @@ export const servicesContent: ServicesContentData = {
       ],
       accentColor: "rgb(247, 192, 89)",
       iconPath: "M13 2L3 14h8l-1 8 10-12h-8l1-8z", // Lightning bolt
+      videoSrc: "/videos/video-53.mp4",
     },
     {
       id: "product-development",
@@ -48,6 +50,7 @@ export const servicesContent: ServicesContentData = {
       ],
       accentColor: "rgb(118, 227, 220)",
       iconPath: "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5", // Layers/Shield concept
+      videoSrc: "/videos/video-55.mp4",
     },
     {
       id: "devops-cloud",
@@ -62,6 +65,7 @@ export const servicesContent: ServicesContentData = {
       ],
       accentColor: "rgb(255, 156, 170)",
       iconPath: "M3 15v4c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2v-4M17 8l-5-5-5 5M12 3v12", // Cloud upload
+      videoSrc: "/videos/video-48.mp4",
     },
     {
       id: "custom-software",
@@ -76,6 +80,7 @@ export const servicesContent: ServicesContentData = {
       ],
       accentColor: "rgb(116, 200, 252)",
       iconPath: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z", // Tool/wrench
+      videoSrc: "/videos/video-51.mp4",
     },
   ],
 };

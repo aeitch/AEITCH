@@ -29,13 +29,10 @@ body {
 /* Framer Video Positioning */
 @media (min-width: 1024px) {
   .framer-1jodj3k {
-    position: absolute;
-    top: 50%;
-    right: -48px;
-    width: 53%;
-    max-width: 820px;
+    position: relative;
+    width: clamp(220px, min(26vw, 38dvh), 360px);
     aspect-ratio: 0.75;
-    transform: translateY(-50%);
+    flex-shrink: 0;
     pointer-events: none;
     z-index: 1;
     overflow: visible;
@@ -46,8 +43,7 @@ body {
   .framer-1jodj3k {
     position: relative;
     margin: 0 auto;
-    width: clamp(72px, 17vw, 92px);
-    height: clamp(92px, 22vw, 118px);
+    width: clamp(76px, 18vw, 108px);
     aspect-ratio: 0.75;
     pointer-events: none;
     z-index: 1;

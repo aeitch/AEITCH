@@ -36,20 +36,15 @@ export const Hero: React.FC = () => {
   return (
     <section
       ref={heroRef}
-      className="relative w-full min-h-[100dvh] desktop:h-[100dvh] desktop:max-h-[100dvh] bg-black flex flex-col justify-between items-center px-4 sm:px-6 tablet:px-12 desktop:px-[80px] select-none"
+      className="relative w-full min-h-[100dvh] bg-black flex flex-col justify-between items-center px-4 sm:px-6 tablet:px-12 desktop:px-[80px] select-none"
       style={{
         backgroundColor: '#000000',
         overflow: 'visible',
       }}
     >
-      <div className="relative w-full max-w-[1440px] min-h-[100dvh] desktop:min-h-0 desktop:h-full flex flex-col justify-between items-center desktop:items-start pt-20 sm:pt-24 desktop:pt-20 pb-4 sm:pb-6 desktop:pb-8 overflow-visible">
-        {/* Mobile: Unified video + content block in upper-center. Desktop: contents */}
-        <div className="flex flex-col items-center w-full my-auto desktop:my-0 desktop:contents">
-          <HeroBackground
-            themes={heroContent.themes}
-            activeIndex={activeIndex}
-          />
-
+      <div className="relative w-full max-w-[1440px] min-h-[100dvh] flex flex-col justify-between items-center desktop:items-stretch pt-20 sm:pt-24 desktop:pt-24 pb-4 sm:pb-6 desktop:pb-8 overflow-visible">
+        {/* Middle Stage: Vertically centered across all screen sizes */}
+        <div className="flex-1 min-h-0 w-full flex flex-col desktop:flex-row items-center justify-center desktop:justify-between gap-4 sm:gap-6 desktop:gap-10 py-2 desktop:py-4">
           {/* Content Column with Parallax: Centered on mobile, Left-aligned on desktop */}
           <motion.div
             variants={HERO_ENTRANCE_CONTAINER}
@@ -59,7 +54,7 @@ export const Hero: React.FC = () => {
               y: smoothContentY,
               opacity: contentOpacity,
             }}
-            className="relative z-10 flex flex-col items-center desktop:items-start text-center desktop:text-left gap-2 sm:gap-3 tablet:gap-5 desktop:gap-8 w-full max-w-[560px] desktop:max-w-[640px] desktop:my-auto mt-0.5 desktop:mt-0"
+            className="relative z-10 flex flex-col items-center desktop:items-start text-center desktop:text-left gap-2.5 sm:gap-3 tablet:gap-4 desktop:gap-7 w-full max-w-[560px] desktop:max-w-[580px] w1200:max-w-[640px]"
           >
             {/* Tag & Heading Block */}
             <div className="flex flex-col gap-1.5 sm:gap-2 tablet:gap-4 desktop:gap-6 items-center desktop:items-start w-full">
@@ -85,6 +80,14 @@ export const Hero: React.FC = () => {
               accentColor={currentTheme.accentColor}
             />
           </motion.div>
+
+          {/* Floating Element Stage: Top-center on mobile, Right-center on desktop */}
+          <div className="order-first desktop:order-last flex items-center justify-center desktop:pr-4 w1200:pr-10 shrink-0">
+            <HeroBackground
+              themes={heroContent.themes}
+              activeIndex={activeIndex}
+            />
+          </div>
         </div>
 
         {/* Bottom Row: Latest Case Study (Desktop) + Stat Cards */}
