@@ -21,7 +21,7 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({
       href={href}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="hidden desktop:flex items-center gap-4 h-[96px] desktop:w-[320px] w1200:w-[380px] max-w-[380px] px-5 rounded-2xl bg-darkCard border border-white/10 no-underline transition-colors duration-300 hover:border-white/20 select-none overflow-hidden shrink-0"
+      className="hidden desktop:flex items-center gap-4 h-[88px] desktop:w-[340px] w1200:w-[380px] max-w-[380px] px-5 rounded-2xl bg-darkCard border border-white/10 no-underline transition-colors duration-300 hover:border-white/20 select-none overflow-hidden shrink-0"
       style={{
         backgroundColor: 'rgb(18, 18, 18)',
         borderColor: 'rgba(255, 255, 255, 0.1)',

@@ -82,7 +82,7 @@ export const Hero: React.FC = () => {
           </motion.div>
 
           {/* Floating Element Stage: Top-center on mobile, Right-center on desktop */}
-          <div className="order-first desktop:order-last flex items-center justify-center desktop:pr-4 w1200:pr-10 shrink-0">
+          <div className="order-first desktop:order-last flex items-center justify-center shrink-0">
             <HeroBackground
               themes={heroContent.themes}
               activeIndex={activeIndex}

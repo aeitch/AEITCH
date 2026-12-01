@@ -28,14 +28,23 @@ body {
 
 /* Framer Video Positioning */
 @media (min-width: 1024px) {
+  :root {
+    --hero-stage-w: clamp(270px, min(27vw, 38dvh), 360px);
+  }
+
   .framer-1jodj3k {
     position: relative;
-    width: clamp(220px, min(26vw, 38dvh), 360px);
+    width: var(--hero-stage-w);
     aspect-ratio: 0.75;
     flex-shrink: 0;
     pointer-events: none;
     z-index: 1;
     overflow: visible;
+  }
+
+  .hero-stat-stage {
+    width: var(--hero-stage-w);
+    max-width: var(--hero-stage-w);
   }
 }
 
