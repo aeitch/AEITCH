@@ -21,7 +21,7 @@ export const StatCards: React.FC<StatCardsProps> = ({
   const currentTheme = themes[activeIndex] ?? themes[0];
 
   return (
-    <div className="hero-stat-stage flex flex-row items-center gap-1.5 sm:gap-2 w-full max-w-[340px] sm:max-w-[360px] h-[72px] sm:h-[80px] tablet:h-[84px] desktop:h-[88px] overflow-visible mx-auto desktop:mx-0 shrink-0">
+    <div className="hero-stat-stage flex flex-row items-center gap-2 tablet:gap-2.5 w-full max-w-[340px] sm:max-w-[380px] desktop:max-w-none h-[72px] sm:h-[80px] tablet:h-[88px] desktop:h-[92px] overflow-visible mx-auto desktop:mx-0 shrink-0">
       {stats.map((item, idx) => {
         const isActive = idx === activeIndex;
 
@@ -33,9 +33,9 @@ export const StatCards: React.FC<StatCardsProps> = ({
             layout
             transition={SPRING_CARD}
             style={{
-              flex: isActive ? '1 0 0px' : '0 0 14px',
-              minWidth: isActive ? '160px' : '14px',
-              maxWidth: isActive ? '340px' : '14px',
+              flex: isActive ? '1 0 0px' : '0 0 18px',
+              minWidth: isActive ? '160px' : '18px',
+              maxWidth: isActive ? '460px' : '18px',
               height: '100%',
               background: isActive
                 ? currentTheme.cardActiveBg
@@ -142,7 +142,7 @@ export const StatCards: React.FC<StatCardsProps> = ({
             >
               {/* Service title */}
               <h4
-                className="text-[15px] sm:text-[17px] desktop:text-[18px] w1200:text-[20px] font-bold m-0 tracking-tight leading-snug whitespace-nowrap transition-colors duration-500"
+                className="text-[16px] sm:text-[18px] desktop:text-[21px] w1200:text-[23px] font-bold m-0 tracking-tight leading-snug whitespace-nowrap transition-colors duration-500"
                 style={{
                   color: currentTheme.cardStatColor,
                   fontFeatureSettings: '"lnum" on, "cv11" on, "cv05" on, "cv13" on',
@@ -153,7 +153,7 @@ export const StatCards: React.FC<StatCardsProps> = ({
 
               {/* Service description */}
               <p
-                className="text-[10px] sm:text-[10.5px] desktop:text-[11px] font-normal m-0 tracking-tight leading-tight transition-colors duration-500 max-w-[230px]"
+                className="text-[10px] sm:text-[11px] desktop:text-[12px] font-normal m-0 tracking-tight leading-tight transition-colors duration-500 max-w-[340px]"
                 style={{
                   color: currentTheme.cardLabelColor,
                 }}

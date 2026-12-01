@@ -81,8 +81,8 @@ export const Hero: React.FC = () => {
             />
           </motion.div>
 
-          {/* Floating Element Stage: Top-center on mobile, Right-center on desktop */}
-          <div className="order-first desktop:order-last flex items-center justify-center shrink-0">
+          {/* Floating Element Stage: Top-center on mobile, Centered in right column on desktop */}
+          <div className="hero-video-stage order-first desktop:order-last flex items-center justify-center shrink-0">
             <HeroBackground
               themes={heroContent.themes}
               activeIndex={activeIndex}

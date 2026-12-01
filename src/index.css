@@ -29,12 +29,16 @@ body {
 /* Framer Video Positioning */
 @media (min-width: 1024px) {
   :root {
-    --hero-stage-w: clamp(270px, min(27vw, 38dvh), 360px);
+    --hero-stage-w: clamp(360px, 37vw, 520px);
+  }
+
+  .hero-video-stage {
+    width: var(--hero-stage-w);
   }
 
   .framer-1jodj3k {
     position: relative;
-    width: var(--hero-stage-w);
+    width: clamp(270px, min(28vw, 42dvh), 390px);
     aspect-ratio: 0.75;
     flex-shrink: 0;
     pointer-events: none;
