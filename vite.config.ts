@@ -1,7 +1,7 @@
 import { defineConfig, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import { handleContactRequest } from './server/contactHandler';
+import { handleContactRequest } from './api/contact';
 
 function contactApiPlugin(): Plugin {
   return {
