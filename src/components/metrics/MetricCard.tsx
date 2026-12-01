@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { withAlpha } from '../../utils/color';
 
 interface MetricCardProps {
   metric: {
@@ -9,6 +10,7 @@ interface MetricCardProps {
     suffix?: string;
   };
   index: number;
+  accentColor?: string;
 }
 
 const CARD_FADE_UP = {
@@ -24,46 +26,55 @@ const CARD_FADE_UP = {
   },
 };
 
-export const MetricCard: React.FC<MetricCardProps> = ({ metric, index }) => {
+export const MetricCard: React.FC<MetricCardProps> = ({
+  metric,
+  index,
+  accentColor = 'rgb(247, 192, 89)',
+}) => {
   const cardRef = useRef(null);
   const isInView = useInView(cardRef, { once: true, margin: "-50px" });
+
+  // Detect ranges (e.g. "4–8"), decimals (e.g. "99.9"), or integers (e.g. "10+", "100")
+  const isRange = /[–-]/.test(metric.value);
+  const decimalMatch = metric.value.match(/^(\d+)\.(\d+)$/);
+  const decimalPlaces = decimalMatch ? decimalMatch[2].length : 0;
+  const numericTarget = !isRange ? parseFloat(metric.value.replace(/[^0-9.]/g, '')) : NaN;
+  const hasAnimatableNumber = !isRange && !Number.isNaN(numericTarget);
+
   const [count, setCount] = useState(0);
 
   // Animated counter with easing
   useEffect(() => {
-    if (!isInView) return;
-
-    const targetValue = parseInt(metric.value.replace(/[^0-9]/g, ''));
-    if (isNaN(targetValue)) return;
+    if (!isInView || !hasAnimatableNumber) return;
 
     const duration = 1800;
     const startTime = Date.now();
+    let rafId = 0;
 
     const animate = () => {
       const elapsed = Date.now() - startTime;
       const progress = Math.min(elapsed / duration, 1);
-
-      // Ease out cubic for smooth deceleration
       const easeOutCubic = 1 - Math.pow(1 - progress, 3);
-
-      const currentValue = Math.floor(easeOutCubic * targetValue);
+      const factor = Math.pow(10, decimalPlaces);
+      const currentValue = Math.floor(easeOutCubic * numericTarget * factor) / factor;
       setCount(currentValue);
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
+        rafId = requestAnimationFrame(animate);
       } else {
-        setCount(targetValue);
+        setCount(numericTarget);
       }
     };
 
-    requestAnimationFrame(animate);
-  }, [isInView, metric.value]);
+    rafId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(rafId);
+  }, [isInView, hasAnimatableNumber, numericTarget, decimalPlaces]);
 
-  const displayValue = metric.value.includes('+')
-    ? `${count}+`
-    : metric.value.includes('%')
-    ? `${count}%`
-    : count.toString();
+  let displayValue = metric.value;
+  if (hasAnimatableNumber) {
+    const formatted = decimalPlaces > 0 ? count.toFixed(decimalPlaces) : Math.round(count).toString();
+    displayValue = metric.value.includes('+') ? `${formatted}+` : formatted;
+  }
 
   return (
     <motion.div
@@ -81,16 +92,16 @@ export const MetricCard: React.FC<MetricCardProps> = ({ metric, index }) => {
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
-          background: 'radial-gradient(circle at 50% 50%, rgba(247, 192, 89, 0.08) 0%, transparent 70%)',
+          background: `radial-gradient(circle at 50% 50%, ${withAlpha(accentColor, 0.08)} 0%, transparent 70%)`,
         }}
       />
 
       <div className="relative z-10 w-full">
         {/* Animated Number */}
         <motion.div
-          className="text-[28px] sm:text-[38px] tablet:text-[46px] desktop:text-[56px] font-bold mb-1.5 sm:mb-2 tracking-tight"
+          className="text-[28px] sm:text-[38px] tablet:text-[46px] desktop:text-[56px] font-bold mb-1.5 sm:mb-2 tracking-tight transition-colors duration-500"
           style={{
-            color: 'rgb(247, 192, 89)',
+            color: accentColor,
             fontFeatureSettings: '"lnum" on, "cv11" on, "cv05" on, "cv13" on',
           }}
           initial={{ scale: 0.8, opacity: 0 }}
@@ -118,9 +129,9 @@ export const MetricCard: React.FC<MetricCardProps> = ({ metric, index }) => {
 
       {/* Bottom accent line */}
       <motion.div
-        className="absolute bottom-0 left-0 right-0 h-[1px]"
+        className="absolute bottom-0 left-0 right-0 h-[1px] transition-colors duration-500"
         style={{
-          background: 'linear-gradient(90deg, transparent 0%, rgba(247, 192, 89, 0.4) 50%, transparent 100%)',
+          background: `linear-gradient(90deg, transparent 0%, ${withAlpha(accentColor, 0.4)} 50%, transparent 100%)`,
         }}
         initial={{ scaleX: 0 }}
         animate={isInView ? { scaleX: 1 } : {}}

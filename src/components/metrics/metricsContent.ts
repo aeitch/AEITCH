@@ -18,7 +18,7 @@ export const metricsContent: MetricsContentData = {
   metrics: [
     {
       id: "systems-deployed",
-      value: "Core",
+      value: "10+",
       label: "Agentic AI Architectures",
     },
     {

@@ -14,7 +14,13 @@ const SECTION_FADE_IN = {
   },
 };
 
-export const ServicesSection: React.FC = () => {
+interface ServicesSectionProps {
+  accentColor?: string;
+}
+
+export const ServicesSection: React.FC<ServicesSectionProps> = ({
+  accentColor = 'rgb(242, 196, 97)',
+}) => {
   return (
     <section className="relative w-full bg-black py-16 sm:py-20 tablet:py-24 desktop:py-28 px-4 sm:px-6 tablet:px-12 desktop:px-[80px]">
       <div className="relative w-full max-w-[1440px] mx-auto">
@@ -36,16 +42,16 @@ export const ServicesSection: React.FC = () => {
             }}
           >
             <span
-              className="w-1.5 h-1.5 rounded-full shrink-0"
+              className="w-1.5 h-1.5 rounded-full shrink-0 transition-colors duration-500"
               style={{
-                backgroundColor: 'rgb(242, 196, 97)',
+                backgroundColor: accentColor,
                 border: '1px solid rgba(255, 255, 255, 0.1)',
               }}
               aria-hidden="true"
             />
             <span
-              className="text-[12px] font-medium tracking-tight leading-none"
-              style={{ color: 'rgb(242, 196, 97)' }}
+              className="text-[12px] font-medium tracking-tight leading-none transition-colors duration-500"
+              style={{ color: accentColor }}
             >
               {servicesContent.eyebrow}
             </span>

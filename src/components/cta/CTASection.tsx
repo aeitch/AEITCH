@@ -2,8 +2,15 @@ import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from '../../router/Router';
 import { contactConfig } from '../../config/contactConfig';
+import { withAlpha } from '../../utils/color';
 
-export const CTASection: React.FC = () => {
+interface CTASectionProps {
+  accentColor?: string;
+}
+
+export const CTASection: React.FC<CTASectionProps> = ({
+  accentColor = 'rgb(247, 192, 89)',
+}) => {
   const [isHovered, setIsHovered] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -14,9 +21,9 @@ export const CTASection: React.FC = () => {
     >
       {/* Background gradient */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none transition-all duration-500"
         style={{
-          background: 'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(247, 192, 89, 0.06) 0%, transparent 70%)',
+          background: `radial-gradient(ellipse 60% 50% at 50% 50%, ${withAlpha(accentColor, 0.06)} 0%, transparent 70%)`,
         }}
       />
 
@@ -36,9 +43,9 @@ export const CTASection: React.FC = () => {
         >
           {/* Radial glow effect */}
           <div
-            className="absolute inset-0 pointer-events-none"
+            className="absolute inset-0 pointer-events-none transition-all duration-500"
             style={{
-              background: 'radial-gradient(circle at 50% 50%, rgba(247, 192, 89, 0.12) 0%, transparent 60%)',
+              background: `radial-gradient(circle at 50% 50%, ${withAlpha(accentColor, 0.12)} 0%, transparent 60%)`,
             }}
           />
 
@@ -51,7 +58,9 @@ export const CTASection: React.FC = () => {
               }}
             >
               Ready to Build Something{' '}
-              <span style={{ color: 'rgb(247, 192, 89)' }}>Exceptional</span>?
+              <span className="transition-colors duration-500" style={{ color: accentColor }}>
+                Exceptional
+              </span>?
             </h2>
 
             {/* Description */}
@@ -67,12 +76,12 @@ export const CTASection: React.FC = () => {
                 href="/contact#contact-form"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
-                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 overflow-hidden rounded-full font-medium no-underline transition-all duration-300 shadow-lg hover:scale-[1.02] active:scale-[0.98]"
+                className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 overflow-hidden rounded-full font-medium no-underline transition-all duration-500 shadow-lg hover:scale-[1.02] active:scale-[0.98]"
                 style={{
                   height: 'clamp(48px, 4.5vw, 52px)',
                   paddingLeft: '36px',
                   paddingRight: '32px',
-                  backgroundColor: 'rgb(247, 192, 89)',
+                  backgroundColor: accentColor,
                   color: 'rgb(0, 0, 0)',
                 }}
               >
@@ -103,14 +112,14 @@ export const CTASection: React.FC = () => {
                 href={`tel:${contactConfig.phoneTel}`}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full font-medium no-underline transition-all duration-300"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full font-medium no-underline transition-all duration-500"
                 style={{
                   height: 'clamp(48px, 4.5vw, 52px)',
                   paddingLeft: '32px',
                   paddingRight: '32px',
-                  backgroundColor: 'rgba(247, 192, 89, 0.12)',
-                  border: '1px solid rgba(247, 192, 89, 0.3)',
-                  color: 'rgb(247, 192, 89)',
+                  backgroundColor: withAlpha(accentColor, 0.12),
+                  border: `1px solid ${withAlpha(accentColor, 0.3)}`,
+                  color: accentColor,
                 }}
               >
                 <svg
@@ -137,7 +146,8 @@ export const CTASection: React.FC = () => {
                 className="flex items-center gap-2 hover:text-white/80 transition-colors no-underline text-inherit"
               >
                 <svg
-                  className="w-4 h-4 text-[#5EEAD4]"
+                  className="w-4 h-4 transition-colors duration-500"
+                  style={{ color: accentColor }}
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"

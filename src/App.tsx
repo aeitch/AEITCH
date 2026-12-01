@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import Lenis from 'lenis';
 import { Router, Route, useRouter } from './router/Router';
 import { Header } from './components/header/Header';
 import { Footer } from './components/footer/Footer';
@@ -22,6 +23,36 @@ import { CASE_STUDIES } from './data/caseStudies';
 
 const AppContent: React.FC = () => {
   const { currentPath } = useRouter();
+  const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const lenis = new Lenis({
+      lerp: 0.085,
+      duration: 1.15,
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    lenisRef.current?.resize();
+  }, [currentPath]);
 
   const basePaths = [
     '/',

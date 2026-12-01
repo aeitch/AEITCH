@@ -15,7 +15,13 @@ const CONTAINER_FADE_IN = {
   },
 };
 
-export const ProcessSection: React.FC = () => {
+interface ProcessSectionProps {
+  accentColor?: string;
+}
+
+export const ProcessSection: React.FC<ProcessSectionProps> = ({
+  accentColor = 'rgb(242, 196, 97)',
+}) => {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
@@ -42,16 +48,16 @@ export const ProcessSection: React.FC = () => {
             }}
           >
             <span
-              className="w-1.5 h-1.5 rounded-full shrink-0"
+              className="w-1.5 h-1.5 rounded-full shrink-0 transition-colors duration-500"
               style={{
-                backgroundColor: 'rgb(242, 196, 97)',
+                backgroundColor: accentColor,
                 border: '1px solid rgba(255, 255, 255, 0.1)',
               }}
               aria-hidden="true"
             />
             <span
-              className="text-[12px] font-medium tracking-tight leading-none"
-              style={{ color: 'rgb(242, 196, 97)' }}
+              className="text-[12px] font-medium tracking-tight leading-none transition-colors duration-500"
+              style={{ color: accentColor }}
             >
               {processContent.eyebrow}
             </span>
@@ -96,7 +102,7 @@ export const ProcessSection: React.FC = () => {
           {/* Steps Grid */}
           <div className="grid grid-cols-1 tablet:grid-cols-2 desktop:grid-cols-4 gap-6 sm:gap-8 desktop:gap-6">
             {processContent.steps.map((step, idx) => (
-              <ProcessStep key={step.id} step={step} index={idx} />
+              <ProcessStep key={step.id} step={step} index={idx} accentColor={accentColor} />
             ))}
           </div>
         </motion.div>

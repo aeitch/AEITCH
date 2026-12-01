@@ -13,11 +13,11 @@ export const RotatingWord: React.FC<RotatingWordProps> = ({
 }) => {
   const currentTheme = themes[activeIndex] ?? themes[0];
   const targetWord = currentTheme.word;
-  const [displayedText, setDisplayedText] = useState('');
+  const [displayedText, setDisplayedText] = useState(targetWord);
 
   useEffect(() => {
-    let charIdx = 0;
-    setDisplayedText('');
+    let charIdx = 1;
+    setDisplayedText(targetWord.slice(0, 1));
 
     const timer = setInterval(() => {
       if (charIdx < targetWord.length) {
@@ -26,7 +26,7 @@ export const RotatingWord: React.FC<RotatingWordProps> = ({
       } else {
         clearInterval(timer);
       }
-    }, 38);
+    }, 22);
 
     return () => clearInterval(timer);
   }, [activeIndex, targetWord]);

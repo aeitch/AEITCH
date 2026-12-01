@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { withAlpha } from '../../utils/color';
 
 interface ProcessStepProps {
   step: {
@@ -10,6 +11,7 @@ interface ProcessStepProps {
     accentColor: string;
   };
   index: number;
+  accentColor?: string;
 }
 
 const STEP_FADE_UP = {
@@ -25,9 +27,10 @@ const STEP_FADE_UP = {
   },
 };
 
-export const ProcessStep: React.FC<ProcessStepProps> = ({ step, index }) => {
+export const ProcessStep: React.FC<ProcessStepProps> = ({ step, index, accentColor }) => {
   const stepRef = useRef(null);
   const isInView = useInView(stepRef, { once: true, margin: "-50px" });
+  const activeColor = accentColor ?? step.accentColor;
 
   return (
     <motion.div
@@ -49,26 +52,26 @@ export const ProcessStep: React.FC<ProcessStepProps> = ({ step, index }) => {
       >
         {/* Outer ring */}
         <div
-          className="absolute inset-0 rounded-full"
+          className="absolute inset-0 rounded-full transition-colors duration-500"
           style={{
-            background: `linear-gradient(135deg, ${step.accentColor}15 0%, ${step.accentColor}05 100%)`,
-            border: `1px solid ${step.accentColor}30`,
+            background: `linear-gradient(135deg, ${withAlpha(activeColor, 0.12)} 0%, ${withAlpha(activeColor, 0.03)} 100%)`,
+            border: `1px solid ${withAlpha(activeColor, 0.3)}`,
           }}
         />
 
         {/* Inner glow */}
         <div
-          className="absolute inset-[6px] sm:inset-[8px] rounded-full"
+          className="absolute inset-[6px] sm:inset-[8px] rounded-full transition-colors duration-500"
           style={{
-            background: `radial-gradient(circle at 50% 50%, ${step.accentColor}10 0%, transparent 70%)`,
+            background: `radial-gradient(circle at 50% 50%, ${withAlpha(activeColor, 0.08)} 0%, transparent 70%)`,
           }}
         />
 
         {/* Number */}
         <span
-          className="relative z-10 text-[32px] sm:text-[40px] desktop:text-[48px] font-bold tracking-tight"
+          className="relative z-10 text-[32px] sm:text-[40px] desktop:text-[48px] font-bold tracking-tight transition-colors duration-500"
           style={{
-            color: step.accentColor,
+            color: activeColor,
             fontFeatureSettings: '"lnum" on, "cv11" on',
           }}
         >
@@ -77,9 +80,9 @@ export const ProcessStep: React.FC<ProcessStepProps> = ({ step, index }) => {
 
         {/* Animated pulse ring */}
         <motion.div
-          className="absolute inset-0 rounded-full"
+          className="absolute inset-0 rounded-full transition-colors duration-500"
           style={{
-            border: `2px solid ${step.accentColor}`,
+            border: `2px solid ${activeColor}`,
           }}
           initial={{ scale: 1, opacity: 0.6 }}
           animate={{

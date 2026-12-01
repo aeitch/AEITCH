@@ -1,7 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import type { StatItem, StateTheme } from './heroContent';
-import { SPRING_CARD } from './motion';
 
 interface StatCardsProps {
   stats: StatItem[];
@@ -26,12 +24,10 @@ export const StatCards: React.FC<StatCardsProps> = ({
         const isActive = idx === activeIndex;
 
         return (
-          <motion.div
+          <div
             key={item.id}
             onClick={() => onSelectIndex(idx)}
             className="relative cursor-pointer overflow-hidden rounded-2xl select-none"
-            layout
-            transition={SPRING_CARD}
             style={{
               flex: isActive ? '1 0 0px' : '0 0 18px',
               minWidth: isActive ? '160px' : '18px',
@@ -53,7 +49,8 @@ export const StatCards: React.FC<StatCardsProps> = ({
                 : 'none',
               backdropFilter: isActive ? 'blur(8px)' : 'none',
               WebkitBackdropFilter: isActive ? 'blur(8px)' : 'none',
-              transition: 'background 0.5s ease, border-color 0.5s ease, box-shadow 0.1s linear',
+              transition:
+                'flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), min-width 0.55s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.45s ease, border-color 0.45s ease, box-shadow 0.2s linear',
             }}
           >
             {/* Luminous Spotlight Cone from Top (matching Image 3) */}
@@ -132,36 +129,42 @@ export const StatCards: React.FC<StatCardsProps> = ({
               </div>
             )}
 
-            {/* Inner Content for Active Card */}
-            <div
-              className="w-full h-full flex flex-col justify-center items-center px-2.5 sm:px-4 text-center transition-opacity duration-300 relative z-10"
-              style={{
-                opacity: isActive ? 1 : 0,
-                pointerEvents: isActive ? 'auto' : 'none',
-              }}
-            >
-              {/* Service title */}
-              <h4
-                className="text-[16px] sm:text-[18px] desktop:text-[21px] w1200:text-[23px] font-bold m-0 tracking-tight leading-snug whitespace-nowrap transition-colors duration-500"
+            {/* Inner Content for Active Card — fixed minimum width prevents text squishing while container expands */}
+            <div className="w-full h-full flex items-center justify-center relative z-10 overflow-hidden">
+              <div
+                className="min-w-[200px] sm:min-w-[240px] flex flex-col justify-center items-center px-3 sm:px-4 text-center"
                 style={{
-                  color: currentTheme.cardStatColor,
-                  fontFeatureSettings: '"lnum" on, "cv11" on, "cv05" on, "cv13" on',
+                  opacity: isActive ? 1 : 0,
+                  transform: isActive ? 'translateY(0)' : 'translateY(4px)',
+                  pointerEvents: isActive ? 'auto' : 'none',
+                  transition: isActive
+                    ? 'opacity 0.26s ease 0.22s, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.2s'
+                    : 'opacity 0.08s ease, transform 0.08s ease',
                 }}
               >
-                {item.stat}
-              </h4>
+                {/* Service title */}
+                <h4
+                  className="text-[16px] sm:text-[18px] desktop:text-[21px] w1200:text-[23px] font-bold m-0 tracking-tight leading-snug whitespace-nowrap transition-colors duration-500"
+                  style={{
+                    color: currentTheme.cardStatColor,
+                    fontFeatureSettings: '"lnum" on, "cv11" on, "cv05" on, "cv13" on',
+                  }}
+                >
+                  {item.stat}
+                </h4>
 
-              {/* Service description */}
-              <p
-                className="text-[10px] sm:text-[11px] desktop:text-[12px] font-normal m-0 tracking-tight leading-tight transition-colors duration-500 max-w-[340px]"
-                style={{
-                  color: currentTheme.cardLabelColor,
-                }}
-              >
-                {item.label}
-              </p>
+                {/* Service description */}
+                <p
+                  className="text-[10px] sm:text-[11px] desktop:text-[12px] font-normal m-0 tracking-tight leading-tight transition-colors duration-500 max-w-[340px]"
+                  style={{
+                    color: currentTheme.cardLabelColor,
+                  }}
+                >
+                  {item.label}
+                </p>
+              </div>
             </div>
-          </motion.div>
+          </div>
         );
       })}
     </div>

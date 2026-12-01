@@ -7,12 +7,14 @@ interface CaseStudyCardProps {
   badge: string;
   title: string;
   href: string;
+  accentColor?: string;
 }
 
 export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({
   badge,
   title,
   href,
+  accentColor = 'rgb(242, 196, 97)',
 }) => {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -67,7 +69,10 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({
 
       {/* Text block */}
       <div className="flex flex-col justify-center gap-0.5 min-w-0 pr-1">
-        <p className="text-[12px] font-medium tracking-tight text-gold-accent m-0 leading-tight">
+        <p
+          className="text-[12px] font-medium tracking-tight m-0 leading-tight transition-colors duration-500"
+          style={{ color: accentColor }}
+        >
           {badge}
         </p>
         <p className="text-[13.5px] font-bold text-white tracking-tight leading-snug m-0 max-w-[270px]">

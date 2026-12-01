@@ -10,10 +10,24 @@ import { CaseStudyCard } from './CaseStudyCard';
 import { StatCards } from './StatCards';
 import { HERO_ENTRANCE_CONTAINER } from './motion';
 
-export const Hero: React.FC = () => {
-  const { activeIndex, progress, setActiveIndex } = useActiveIndex({
+interface HeroProps {
+  activeIndex?: number;
+  progress?: number;
+  onSelectIndex?: (index: number) => void;
+}
+
+export const Hero: React.FC<HeroProps> = ({
+  activeIndex: controlledActiveIndex,
+  progress: controlledProgress,
+  onSelectIndex: controlledOnSelectIndex,
+}) => {
+  const internalState = useActiveIndex({
     totalItems: heroContent.stats.length,
   });
+
+  const activeIndex = controlledActiveIndex ?? internalState.activeIndex;
+  const progress = controlledProgress ?? internalState.progress;
+  const setActiveIndex = controlledOnSelectIndex ?? internalState.setActiveIndex;
 
   const currentTheme = heroContent.themes[activeIndex] ?? heroContent.themes[0];
   const heroRef = useRef<HTMLElement>(null);
@@ -96,6 +110,7 @@ export const Hero: React.FC = () => {
             badge={heroContent.caseStudy.badge}
             title={heroContent.caseStudy.title}
             href={heroContent.caseStudy.href}
+            accentColor={currentTheme.accentColor}
           />
           <StatCards
             stats={heroContent.stats}
