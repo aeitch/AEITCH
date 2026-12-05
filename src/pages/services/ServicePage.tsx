@@ -474,10 +474,10 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
             >
               <span className="text-white/60 font-poppins text-[13px] font-medium">Engagement Models</span>
               <h4 className="font-sans text-[17px] sm:text-[18px] text-white group-hover:text-white transition-colors">
-                Transparent Pod Pricing & Sprints
+                Flexible Pods, Sprints & Audits
               </h4>
               <p className="font-poppins text-white/60 text-[13.5px] sm:text-[14px] leading-relaxed">
-                Explore fixed-price MVP sprints, dedicated engineering pods, and architecture advisory without bloated retainers.
+                Explore fixed-scope MVP sprints, AI PoV pilots, dedicated engineering pods, and managed LLMOps & SRE retainers.
               </p>
             </Link>
           </div>

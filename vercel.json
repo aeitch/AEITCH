@@ -74,6 +74,11 @@
       "source": "/vision-2030",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/engagement-models",
+      "destination": "/pricing",
+      "permanent": true
     }
   ],
   "headers": [

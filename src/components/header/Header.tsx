@@ -93,8 +93,8 @@ export const Header: React.FC = () => {
           />
         </Link>
 
-        {/* Desktop & Tablet Navigation */}
-        <nav className="hidden md:flex items-center gap-7 lg:gap-8">
+        {/* Desktop Navigation */}
+        <nav className="hidden desktop:flex items-center gap-4 w1200:gap-7 whitespace-nowrap">
           {/* Services Dropdown Trigger */}
           <div
             ref={dropdownRef}
@@ -105,7 +105,7 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={() => setServicesOpen(!servicesOpen)}
-              className={`flex items-center gap-1.5 font-poppins font-medium text-[14px] transition-colors duration-200 cursor-pointer ${
+              className={`flex items-center gap-1.5 font-poppins font-medium text-[13px] w1200:text-[14px] transition-colors duration-200 cursor-pointer whitespace-nowrap ${
                 currentPath.startsWith('/services') || servicesOpen
                   ? 'text-white'
                   : 'text-white/75 hover:text-white'
@@ -168,7 +168,7 @@ export const Header: React.FC = () => {
 
           <Link
             href="/solutions"
-            className={`font-poppins font-medium text-[14px] transition-colors duration-200 no-underline ${
+            className={`font-poppins font-medium text-[13px] w1200:text-[14px] transition-colors duration-200 no-underline whitespace-nowrap ${
               currentPath === '/solutions' ? 'text-white' : 'text-white/75 hover:text-white'
             }`}
           >
@@ -177,7 +177,7 @@ export const Header: React.FC = () => {
 
           <Link
             href="/insights"
-            className={`font-poppins font-medium text-[14px] transition-colors duration-200 no-underline ${
+            className={`font-poppins font-medium text-[13px] w1200:text-[14px] transition-colors duration-200 no-underline whitespace-nowrap ${
               currentPath.startsWith('/insights') ? 'text-[#F7C059]' : 'text-white/75 hover:text-white'
             }`}
           >
@@ -186,7 +186,7 @@ export const Header: React.FC = () => {
 
           <Link
             href="/stack"
-            className={`font-poppins font-medium text-[14px] transition-colors duration-200 no-underline ${
+            className={`font-poppins font-medium text-[13px] w1200:text-[14px] transition-colors duration-200 no-underline whitespace-nowrap ${
               currentPath.startsWith('/stack') ? 'text-[#76E3DC]' : 'text-white/75 hover:text-white'
             }`}
           >
@@ -195,7 +195,7 @@ export const Header: React.FC = () => {
 
           <Link
             href="/case-studies"
-            className={`font-poppins font-medium text-[14px] transition-colors duration-200 no-underline ${
+            className={`font-poppins font-medium text-[13px] w1200:text-[14px] transition-colors duration-200 no-underline whitespace-nowrap ${
               currentPath === '/case-studies' ? 'text-white' : 'text-white/75 hover:text-white'
             }`}
           >
@@ -204,7 +204,7 @@ export const Header: React.FC = () => {
 
           <Link
             href="/about"
-            className={`font-poppins font-medium text-[14px] transition-colors duration-200 no-underline ${
+            className={`font-poppins font-medium text-[13px] w1200:text-[14px] transition-colors duration-200 no-underline whitespace-nowrap ${
               currentPath === '/about' ? 'text-white' : 'text-white/75 hover:text-white'
             }`}
           >
@@ -213,11 +213,11 @@ export const Header: React.FC = () => {
 
           <Link
             href="/pricing"
-            className={`font-poppins font-medium text-[14px] transition-colors duration-200 no-underline ${
+            className={`font-poppins font-medium text-[13px] w1200:text-[14px] transition-colors duration-200 no-underline whitespace-nowrap ${
               currentPath === '/pricing' ? 'text-white' : 'text-white/75 hover:text-white'
             }`}
           >
-            Pricing
+            Engagement Models
           </Link>
         </nav>
 
@@ -247,7 +247,7 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-white/80 hover:text-white focus:outline-none"
+            className="desktop:hidden p-2 text-white/80 hover:text-white focus:outline-none"
             aria-label="Toggle Navigation Menu"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -263,7 +263,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-black/95 border-b border-white/10 px-6 py-6 flex flex-col gap-6 backdrop-blur-2xl">
+        <div className="desktop:hidden bg-black/95 border-b border-white/10 px-6 py-6 flex flex-col gap-6 backdrop-blur-2xl">
           <div className="flex flex-col gap-2">
             <span className="font-poppins text-[11px] font-semibold tracking-wider text-white/40 uppercase">
               Core Services
@@ -301,7 +301,7 @@ export const Header: React.FC = () => {
               About Us
             </Link>
             <Link href="/pricing" className="font-poppins text-[15px] text-white/80 hover:text-white no-underline">
-              Pricing
+              Engagement Models
             </Link>
             <Link href="/contact" className="font-poppins text-[15px] text-[#FFC247] font-medium hover:text-white no-underline">
               Get in Touch →

@@ -94,8 +94,8 @@ export function getAllRoutes(): RouteDefinition[] {
     {
       path: '/pricing',
       outputPath: 'pricing/index.html',
-      title: 'Transparent Engineering Pod & MVP Sprint Pricing | AEITCH',
-      description: 'Transparent engineering pod retainers, fixed-price MVP sprints, and dedicated architecture advisory. Zero bloated management overhead or vendor lock-in.',
+      title: 'Engagement Models & Engineering Delivery | AEITCH',
+      description: 'Explore AEITCH engagement models: technical audits, AI proof-of-value pilots, 4-8 week MVP sprints, dedicated engineering pods, and managed LLMOps & SRE.',
       canonical: 'https://www.aeitch.com/pricing',
       ogType: 'website',
       isCanonical200: true,
