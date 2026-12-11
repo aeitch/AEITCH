@@ -141,6 +141,11 @@
       "permanent": true
     },
     {
+      "source": "/blogs/ci-cd-pipelines-aws-consulting-services",
+      "destination": "/insights/ci-cd-consulting-services-guide",
+      "permanent": true
+    },
+    {
       "source": "/blogs/:path*",
       "destination": "/insights",
       "permanent": true

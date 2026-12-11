@@ -608,4 +608,155 @@ AEITCH SMC PVT LTD architects autonomous AI agent systems, full-cycle SaaS platf
       ],
     },
   },
+  {
+    slug: 'ci-cd-consulting-services-guide',
+    title: 'CI/CD Consulting Services: What You Get, How Long It Takes, and How to Choose a Partner',
+    seoTitle: 'CI/CD Consulting Services: Scope, Timeline & Costs | AEITCH',
+    metaDescription: 'What CI/CD consulting services actually deliver: pipeline audit, design, implementation and handover. Typical timelines, pricing models, and how to pick a partner.',
+    publishDate: '2026-12-12',
+    readTime: '9 min read',
+    authorByline: 'AEITCH DevOps & Cloud Pod',
+    pillarService: {
+      name: 'DevOps Consulting & Cloud',
+      path: '/services/devops-cloud',
+    },
+    category: 'DevOps & Delivery Engineering',
+    summaryBox: {
+      coreTakeaway:
+        'A good CI/CD engagement is not a one-off pipeline build. It starts by measuring how your team ships today, fixes the biggest delivery bottleneck first, and ends with pipelines your own engineers can run and extend without the consultant.',
+      keyPoints: [
+        'Start with a short assessment against the four DORA delivery metrics so every later change can be measured.',
+        'Standardise pipelines as reusable templates (build, test, scan, deploy) instead of hand-tuning one pipeline per repository.',
+        'Treat security and rollback as part of the pipeline: signed artifacts, policy checks and automated rollbacks belong in the first release, not a later phase.',
+        'Insist on a written handover: runbooks, ownership and training, so your team is not dependent on the consultant.',
+      ],
+    },
+    content: {
+      lead:
+        'Most teams that look for CI/CD consulting already have a pipeline. The problem is that releases are still slow, fragile or stressful: builds take too long, tests are flaky, deployments need a specific person on call, and rollbacks are manual. This guide explains what a CI/CD consulting engagement should cover, how long each phase usually takes, how pricing tends to work, and the questions to ask before you hire a partner.',
+      sections: [
+        {
+          heading: 'What a CI/CD engagement actually includes',
+          paragraphs: [
+            'CI/CD consulting covers the design, build and improvement of the automated path from a code commit to a running release. In practice, a complete engagement has four parts.',
+            'Assessment: a review of your current repositories, build tooling, test suites, environments and release process, ending with a short list of the bottlenecks that cost the most time.',
+            'Pipeline design: a target architecture for continuous integration (build, unit and integration tests, static analysis, dependency and container scanning) and continuous delivery (artifact promotion, environment strategy, deployment method and rollback).',
+            'Implementation: building the pipelines in your existing tools, for example GitHub Actions, GitLab CI or Jenkins for CI, and Argo CD or Flux for GitOps-based delivery to Kubernetes.',
+            'Handover: documentation, runbooks and pairing sessions so your engineers own the result.',
+          ],
+        },
+        {
+          heading: 'Signs your team needs outside CI/CD help',
+          paragraphs: [
+            'Not every team needs a consultant. Outside help is usually worth it when one or more of these is true:',
+            '1. Releases are batched into large, infrequent deployments because each one is risky.',
+            '2. A full build-and-test run takes long enough that engineers stop waiting for it and merge anyway.',
+            '3. Only one or two people know how to deploy or roll back production.',
+            '4. Every service has its own hand-written pipeline, so security fixes have to be repeated dozens of times.',
+            '5. You are moving to Kubernetes or a second cloud provider and the existing scripts do not carry over.',
+          ],
+        },
+        {
+          heading: 'How a typical engagement is structured',
+          paragraphs: [
+            'Timelines depend on the number of services and how much already exists, but the phases are consistent. The table below is a rough guide for a mid-sized product team with tens of services, not a quote.',
+          ],
+          comparisonTable: {
+            headers: ['Phase', 'What happens', 'Typical length', 'What you should receive'],
+            rows: [
+              ['Assessment', 'Interviews, pipeline and repository review, baseline delivery metrics', '1–2 weeks', 'Findings report with prioritised bottlenecks'],
+              ['Design', 'Target CI and CD architecture, tooling decisions, security controls', '1–2 weeks', 'Architecture document and reusable pipeline templates'],
+              ['Pilot', 'Migrate one or two representative services end to end', '2–4 weeks', 'Working pipelines in production for the pilot services'],
+              ['Rollout', 'Apply templates to remaining services, retire old scripts', 'Depends on service count', 'All services on the standard pipeline'],
+              ['Handover', 'Runbooks, training, ownership agreed', '1 week', 'Your team running releases without the consultant'],
+            ],
+          },
+        },
+        {
+          heading: 'Measure before and after with DORA metrics',
+          paragraphs: [
+            'The simplest way to judge a CI/CD engagement is to measure the four delivery metrics from the DORA research programme before work starts and again at handover: deployment frequency, lead time for changes, change failure rate, and time to restore service.',
+            'Agreeing on these numbers at the start keeps the engagement honest. If a proposed change does not move one of them, it is probably not the highest-priority work.',
+          ],
+        },
+        {
+          heading: 'Reusable pipeline templates instead of one-off pipelines',
+          paragraphs: [
+            'The highest-leverage output of most engagements is a small set of shared pipeline templates. Each service then calls the template instead of carrying its own copy, so an improvement such as a faster cache or a new security scan reaches every service at once.',
+          ],
+          codeSnippet: {
+            language: 'yaml',
+            caption: 'A service pipeline that reuses a shared, centrally maintained GitHub Actions workflow',
+            code: `name: service-ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test-scan:
+    uses: your-org/pipeline-templates/.github/workflows/build-test-scan.yml@v3
+    with:
+      language: go
+      run-integration-tests: true
+    secrets: inherit
+
+  deploy:
+    needs: build-test-scan
+    if: github.ref == 'refs/heads/main'
+    uses: your-org/pipeline-templates/.github/workflows/gitops-promote.yml@v3
+    with:
+      environment: staging`,
+          },
+        },
+        {
+          heading: 'Security and rollback belong in the first release',
+          paragraphs: [
+            'Supply-chain security is easier to build in than to bolt on. A modern pipeline signs the artifacts it produces, records where they came from, scans dependencies and container images, and blocks deployments that fail policy checks. The SLSA framework is a useful checklist for this.',
+            'Rollback should be just as automated as deployment. With GitOps tools such as Argo CD, the desired state of each environment lives in Git, so rolling back is a revert rather than a manual procedure, and progressive delivery (canary or blue-green releases) limits how many users a bad release can reach.',
+          ],
+        },
+        {
+          heading: 'How these engagements are usually priced',
+          paragraphs: [
+            'Most partners offer one of three models: a fixed-price assessment, a fixed-scope implementation for a defined set of services, or a dedicated team billed monthly for larger migrations. Fixed scope works well when the number of services and target tools are known; a monthly team suits open-ended platform work.',
+            'Whatever the model, ask for the deliverables of each phase in writing, and make sure the handover phase is included in the price rather than sold separately. You can see how AEITCH structures engagements on our engagement models page.',
+          ],
+        },
+        {
+          heading: 'Questions to ask before you hire a CI/CD partner',
+          paragraphs: [
+            '1. Will you work with our current tools, or do you require a specific CI system?',
+            '2. Which delivery metrics will you baseline, and how will we see progress?',
+            '3. Do you support Kubernetes, multi-cloud or hybrid environments if we need them later?',
+            '4. How do you handle secrets, artifact signing and policy checks?',
+            '5. What exactly do we receive at handover, and who supports the pipelines afterwards?',
+            'If you would like an outside view of your current pipeline, our DevOps & Cloud team runs CI/CD assessments as part of its DevOps consulting services.',
+          ],
+        },
+      ],
+      references: [
+        {
+          title: 'DORA research programme',
+          url: 'https://dora.dev',
+          annotation: 'Source of the four software delivery performance metrics used to measure CI/CD improvements.',
+        },
+        {
+          title: 'SLSA: Supply-chain Levels for Software Artifacts',
+          url: 'https://slsa.dev',
+          annotation: 'Security framework for build integrity, provenance and artifact signing in CI/CD pipelines.',
+        },
+        {
+          title: 'Argo CD documentation',
+          url: 'https://argo-cd.readthedocs.io',
+          annotation: 'Declarative GitOps continuous delivery for Kubernetes.',
+        },
+        {
+          title: 'Reusing workflows in GitHub Actions',
+          url: 'https://docs.github.com/en/actions/using-workflows/reusing-workflows',
+          annotation: 'Official guide to shared, reusable CI workflows across repositories.',
+        },
+      ],
+    },
+  },
 ];
