@@ -22,6 +22,9 @@ const ROUTE_SOURCE_MAP = {
   '/contact': 'src/pages/contact/ContactPage.tsx',
   '/insights': 'src/data/insightsArticles.ts',
   '/stack': 'src/data/stackPages.ts',
+  '/case-studies': 'src/data/caseStudies.ts',
+  '/privacy-policy': 'src/pages/legal/PrivacyPolicyPage.tsx',
+  '/terms-of-service': 'src/pages/legal/TermsOfServicePage.tsx',
 };
 
 function getGitLastMod(filePath) {

@@ -226,11 +226,11 @@ export const Footer: React.FC = () => {
           </p>
 
           <div className="flex items-center gap-6">
-            <a href="#privacy" className="font-poppins text-[12.5px] text-white/40 hover:text-white/70 transition-colors no-underline">
+            <a href="/privacy-policy" className="font-poppins text-[12.5px] text-white/40 hover:text-white/70 transition-colors no-underline">
               Privacy Policy
             </a>
             <span className="text-white/20">•</span>
-            <a href="#terms" className="font-poppins text-[12.5px] text-white/40 hover:text-white/70 transition-colors no-underline">
+            <a href="/terms-of-service" className="font-poppins text-[12.5px] text-white/40 hover:text-white/70 transition-colors no-underline">
               Terms of Service
             </a>
             <span className="text-white/20">•</span>

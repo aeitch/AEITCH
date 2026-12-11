@@ -14,6 +14,8 @@ import { PricingPage } from './pages/pricing/PricingPage';
 import { ContactPage } from './pages/contact/ContactPage';
 import { NotFoundPage } from './pages/notfound/NotFoundPage';
 import { InsightsPage } from './pages/insights/InsightsPage';
+import { PrivacyPolicyPage } from './pages/legal/PrivacyPolicyPage';
+import { TermsOfServicePage } from './pages/legal/TermsOfServicePage';
 import { InsightDetailPage } from './pages/insights/InsightDetailPage';
 import { StackHubPage } from './pages/stack/StackHubPage';
 import { StackDetailPage } from './pages/stack/StackDetailPage';
@@ -67,6 +69,8 @@ const AppContent: React.FC = () => {
     '/pricing',
     '/insights',
     '/stack',
+    '/privacy-policy',
+    '/terms-of-service',
   ];
 
   const insightPaths = INSIGHTS_ARTICLES.map((a) => `/insights/${a.slug}`);
@@ -95,6 +99,8 @@ const AppContent: React.FC = () => {
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/insights" element={<InsightsPage />} />
         <Route path="/stack" element={<StackHubPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms-of-service" element={<TermsOfServicePage />} />
 
         {/* Dynamic Insight Article Routes */}
         {INSIGHTS_ARTICLES.map((article) => (

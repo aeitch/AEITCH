@@ -15,7 +15,6 @@ export const CaseStudiesPage: React.FC = () => {
         title="Engineering Case Studies & Production Benchmarks | AEITCH"
         description="Explore how AEITCH deploys mission-critical software across autonomous AI, full-stack product development, cloud backbones, and bespoke systems."
         canonicalPath="/case-studies"
-        noindex={true}
       />
       {/* Top Ambient Glow */}
       <div

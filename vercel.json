@@ -79,6 +79,101 @@
       "source": "/engagement-models",
       "destination": "/pricing",
       "permanent": true
+    },
+    {
+      "source": "/delivery-engine",
+      "destination": "/solutions",
+      "permanent": true
+    },
+    {
+      "source": "/delivery-engine/:path*",
+      "destination": "/solutions",
+      "permanent": true
+    },
+    {
+      "source": "/insights/ai-agents-arabic-english-documents",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/insights/pdpl-compliant-ai-systems",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/insights/when-to-choose-custom-software",
+      "destination": "/services/custom-software",
+      "permanent": true
+    },
+    {
+      "source": "/insights/mvp-in-8-weeks-what-to-cut",
+      "destination": "/insights/scope-mvp-four-eight-weeks-without-tech-debt",
+      "permanent": true
+    },
+    {
+      "source": "/insights/case-studies/:slug",
+      "destination": "/case-studies/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/case-studies/:slug",
+      "destination": "/case-studies/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/ai-marketing-intelligence-suite",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/insurance-automation-api",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/devops-transformation-powering-fintech-scaling-solutions",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/case-study-category/:path*",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/:path*",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-consulting-services",
+      "destination": "/services/ai-automation",
+      "permanent": true
+    },
+    {
+      "source": "/ai-consulting-services-canada-aeitch-automation-agency",
+      "destination": "/services/ai-automation",
+      "permanent": true
+    },
+    {
+      "source": "/custom-software-development-company-canada",
+      "destination": "/services/custom-software",
+      "permanent": true
+    },
+    {
+      "source": "/service",
+      "destination": "/solutions",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy",
+      "destination": "/terms-of-service",
+      "permanent": true
+    },
+    {
+      "source": "/delivery-policy",
+      "destination": "/terms-of-service",
+      "permanent": true
     }
   ],
   "headers": [
@@ -116,5 +211,6 @@
         }
       ]
     }
-  ]
+  ],
+  "trailingSlash": false
 }
