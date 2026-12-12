@@ -83,31 +83,23 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     const twDesc = getOrCreateMeta('name', 'twitter:description');
     twDesc.setAttribute('content', description);
 
-    // 6. Set page-specific JSON-LD Schema
-    let scriptTag: HTMLScriptElement | null = null;
-    if (schema) {
-      scriptTag = document.getElementById('route-schema') as HTMLScriptElement;
-      if (!scriptTag) {
-        scriptTag = document.createElement('script');
-        scriptTag.id = 'route-schema';
-        scriptTag.type = 'application/ld+json';
-        document.head.appendChild(scriptTag);
-      }
-      scriptTag.textContent = JSON.stringify(schema);
-    }
-
     return () => {
       document.title = originalTitle;
       if (prevRobots) robotsMeta.setAttribute('content', prevRobots);
       if (prevDesc) metaDesc.setAttribute('content', prevDesc);
       if (prevCanonical) canonicalLink.setAttribute('href', prevCanonical);
-      if (scriptTag && scriptTag.parentNode) {
-        scriptTag.parentNode.removeChild(scriptTag);
-      }
     };
-  }, [title, description, canonicalPath, ogType, noindex, schema]);
+  }, [title, description, canonicalPath, ogType, noindex]);
 
-  return null;
+  // Page-specific JSON-LD is rendered (not injected in an effect) so it is in the
+  // prerendered HTML for crawlers that do not run JavaScript.
+  if (!schema) return null;
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
+    />
+  );
 };
 
 export default SEOHead;

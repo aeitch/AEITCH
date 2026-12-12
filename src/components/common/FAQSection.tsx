@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 
 export interface FAQItem {
   question: string;
@@ -19,6 +19,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
   accentColor = '#F7C059',
 }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const baseId = useId();
 
   const toggle = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -75,6 +76,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
                   onClick={() => toggle(index)}
                   className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left gap-4 hover:bg-white/[0.02] transition-colors"
                   aria-expanded={isOpen}
+                  aria-controls={`${baseId}-answer-${index}`}
                 >
                   <span className="font-poppins font-medium text-[15px] sm:text-[17px] text-white">
                     {item.question}
@@ -90,11 +92,14 @@ export const FAQSection: React.FC<FAQSectionProps> = ({
                     +
                   </span>
                 </button>
-                {isOpen && (
-                  <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-2 text-white/70 font-poppins text-[13.5px] sm:text-[15px] leading-relaxed border-t border-white/[0.04]">
-                    {item.answer}
-                  </div>
-                )}
+                {/* Always rendered (only hidden when closed) so every answer is in the prerendered HTML */}
+                <div
+                  id={`${baseId}-answer-${index}`}
+                  hidden={!isOpen}
+                  className="px-4 sm:px-6 pb-5 sm:pb-6 pt-2 text-white/70 font-poppins text-[13.5px] sm:text-[15px] leading-relaxed border-t border-white/[0.04]"
+                >
+                  {item.answer}
+                </div>
               </div>
             );
           })}

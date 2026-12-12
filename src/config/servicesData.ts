@@ -15,7 +15,14 @@ export interface ServiceMetric {
   label: string;
 }
 
+export interface ServiceRelatedLink {
+  title: string;
+  path: string;
+  type: string;
+}
+
 export interface ServiceDetail {
+  relatedReading?: ServiceRelatedLink[];
   id: string;
   slug: string;
   path: string;
@@ -215,9 +222,9 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
     title: 'DevOps & Cloud',
     shortDescription: 'Kubernetes orchestration, CI/CD automation, cloud cost reduction, and SRE reliability.',
     tag: 'Cloud Infrastructure & SRE',
-    heroHeadline: 'Resilient Cloud Infrastructure Built for High Availability',
+    heroHeadline: 'DevOps & Kubernetes Consulting Services',
     heroSubhead:
-      'We modernize infrastructure with Infrastructure-as-Code, multi-region Kubernetes clusters, hardened security postures, and automated CI/CD pipelines.',
+      'Resilient cloud infrastructure, built for high availability. We modernize infrastructure with Infrastructure-as-Code, multi-region Kubernetes clusters, hardened security postures, and automated CI/CD pipelines.',
     accentColor: 'rgb(255, 156, 170)',
     accentColorHex: '#FF9CAA',
     tagBorderColor: 'rgb(79, 19, 53)',
@@ -253,23 +260,30 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
       },
       {
         title: 'Cloud FinOps & Cost Reduction',
-        description: 'Comprehensive cost audits, spot instance orchestration, and resource sizing yielding 30-50% savings.',
+        description: 'Comprehensive cost audits, spot instance orchestration, and resource right-sizing to cut idle and oversized cloud spend.',
         badge: 'FinOps Audit',
       },
     ],
     processSteps: [
       { number: '01', title: 'Infra & Security Audit', description: 'Deep analysis of cloud topologies, IAM policies, and billing bottlenecks.' },
       { number: '02', title: 'Architecture Blueprint', description: 'Formulation of zero-trust IaC templates and resilient networking maps.' },
-      { number: '03', title: 'Automated Migration', description: 'Phased, non-disruptive migration with zero user-facing downtime.' },
+      { number: '03', title: 'Automated Migration', description: 'Phased migration with canary cutovers and rollback gates, planned to avoid user-facing downtime.' },
       { number: '04', title: '24/7 Telemetry & SRE', description: 'Prometheus, Grafana, and automated incident escalation playbooks.' },
     ],
-    techStack: ['Kubernetes', 'Docker', 'Terraform', 'AWS', 'GCP', 'GitHub Actions', 'ArgoCD', 'Prometheus', 'Datadog'],
+    techStack: ['Kubernetes', 'Docker', 'Terraform', 'AWS', 'GCP', 'Azure', 'GitHub Actions', 'ArgoCD', 'Prometheus', 'Datadog'],
     caseStudyPreview: {
       badge: 'Reference Architecture',
       title: 'CloudPulse — Cloud-Native Kubernetes Migration Blueprint',
       impact: 'Architecture blueprint for zero-downtime containerization, Terraform modularization, and service mesh governance.',
       href: '/case-studies/cloudpulse',
     },
+    relatedReading: [
+      { type: 'Guide', title: 'CI/CD Consulting Services: Scope, Timeline & Costs', path: '/insights/ci-cd-consulting-services-guide' },
+      { type: 'Guide', title: 'Kubernetes Cost Optimization: A Practical FinOps Checklist', path: '/insights/kubernetes-cost-optimization-finops-checklist' },
+      { type: 'Blueprint', title: 'Multi-Cloud Kubernetes Deployment & Service Mesh', path: '/stack/kubernetes-multi-cloud-deployment' },
+      { type: 'Blueprint', title: 'Terraform Infrastructure as Code Automation', path: '/stack/terraform-infrastructure-automation' },
+      { type: 'Blueprint', title: 'ArgoCD GitOps & Automated Canary Deployments', path: '/stack/argocd-gitops-continuous-delivery' },
+    ],
   },
   'custom-software': {
     id: 'custom-software',

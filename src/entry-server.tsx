@@ -58,8 +58,8 @@ export function getAllRoutes(): RouteDefinition[] {
     {
       path: '/services/devops-cloud',
       outputPath: 'services/devops-cloud/index.html',
-      title: 'Enterprise DevOps Consulting & Kubernetes Services | AEITCH',
-      description: 'Modernize enterprise cloud infrastructure with deterministic Terraform IaC, multi-cloud Kubernetes orchestration, automated CI/CD, and FinOps audits.',
+      title: 'DevOps & Kubernetes Consulting Services | AEITCH',
+      description: 'DevOps and Kubernetes consulting for AWS, Google Cloud and Azure: Terraform, CI/CD, GitOps delivery and cloud cost audits. Talk to an AEITCH engineer.',
       canonical: 'https://www.aeitch.com/services/devops-cloud',
       ogType: 'website',
       isCanonical200: true,
