@@ -22,7 +22,9 @@ export interface ServiceRelatedLink {
 }
 
 export interface ServiceDetail {
-  relatedReading?: ServiceRelatedLink[];
+  /** Full service name used in Service structured data */
+  schemaName: string;
+  relatedReading: ServiceRelatedLink[];
   id: string;
   slug: string;
   path: string;
@@ -59,6 +61,7 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
     id: 'ai-automation',
     slug: 'ai-automation',
     path: '/services/ai-automation',
+    schemaName: 'AI Automation Consulting & Integration Services',
     title: 'AI Automation',
     shortDescription: 'Autonomous agent swarms, enterprise RAG, and intelligent workflow automation.',
     tag: 'Autonomous Systems & Intelligence',
@@ -151,11 +154,20 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
       impact: 'Prototype multi-agent swarm with private pgvector retrieval and automated human-in-the-loop escalation.',
       href: '/case-studies/supportpilot',
     },
+    relatedReading: [
+      { type: 'Guide', title: 'Private RAG for Enterprises: Architecture and Data-Leakage Controls', path: '/insights/private-rag-enterprise-architecture' },
+      { type: 'Guide', title: 'Multi-Agent Workflows: LangGraph vs a Custom Orchestrator', path: '/insights/multi-agent-workflows-langgraph-vs-orchestrator' },
+      { type: 'Guide', title: 'Generative Engine Optimization: How to Get Cited by AI Search', path: '/insights/generative-engine-optimization-ai-search' },
+      { type: 'Blueprint', title: 'LangGraph Multi-Agent Orchestration Architecture', path: '/stack/langgraph-multi-agent-orchestration' },
+      { type: 'Blueprint', title: 'PostgreSQL & pgvector Hybrid Semantic Search', path: '/stack/pgvector-hybrid-search-retrieval' },
+      { type: 'Blueprint', title: 'FastAPI Async LLM Proxy & Streaming Gateway', path: '/stack/fastapi-async-llm-gateways' },
+    ],
   },
   'product-development': {
     id: 'product-development',
     slug: 'product-development',
     path: '/services/product-development',
+    schemaName: 'SaaS Product Development & MVP Engineering',
     title: 'Product Development',
     shortDescription: 'Full-cycle MVP to scale, product architecture, SaaS platforms, and modern UX.',
     tag: 'Product Engineering & Innovation',
@@ -214,11 +226,18 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
       impact: 'Architecture blueprint demonstrating real-time WebSocket reconciliation and multi-tenant ledger isolation.',
       href: '/case-studies/finscale',
     },
+    relatedReading: [
+      { type: 'Guide', title: 'How to Scope an MVP in 4-8 Weeks Without Accruing Tech Debt', path: '/insights/scope-mvp-four-eight-weeks-without-tech-debt' },
+      { type: 'Guide', title: 'CI/CD Consulting Services: Scope, Timeline & Costs', path: '/insights/ci-cd-consulting-services-guide' },
+      { type: 'Blueprint', title: 'Next.js & TypeScript Enterprise SaaS Architecture', path: '/stack/nextjs-typescript-enterprise-saas' },
+      { type: 'Blueprint', title: 'FastAPI Async LLM Proxy & Streaming Gateway', path: '/stack/fastapi-async-llm-gateways' },
+    ],
   },
   'devops-cloud': {
     id: 'devops-cloud',
     slug: 'devops-cloud',
     path: '/services/devops-cloud',
+    schemaName: 'DevOps & Kubernetes Consulting Services',
     title: 'DevOps & Cloud',
     shortDescription: 'Kubernetes orchestration, CI/CD automation, cloud cost reduction, and SRE reliability.',
     tag: 'Cloud Infrastructure & SRE',
@@ -289,6 +308,7 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
     id: 'custom-software',
     slug: 'custom-software',
     path: '/services/custom-software',
+    schemaName: 'Custom Software Development',
     title: 'Custom Software',
     shortDescription: 'High-performance bespoke backends, distributed systems, and enterprise engineering.',
     tag: 'Bespoke Enterprise Systems',
@@ -347,5 +367,12 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
       impact: 'Event-driven order routing architecture in Go and Kafka designed for high-concurrency transactional pipelines.',
       href: '/case-studies/transactcore',
     },
+    relatedReading: [
+      { type: 'Guide', title: 'Legacy Modernization: Strangler-Fig Migration from Monolith to Services', path: '/insights/legacy-modernization-strangler-fig-migration' },
+      { type: 'Blueprint', title: 'Go High-Throughput Concurrent Microservices', path: '/stack/go-high-throughput-microservices' },
+      { type: 'Blueprint', title: 'Rust Low-Latency Backend Systems', path: '/stack/rust-low-latency-backend-engineering' },
+      { type: 'Blueprint', title: 'Apache Kafka Distributed Event Streaming', path: '/stack/apache-kafka-event-streaming-systems' },
+      { type: 'Blueprint', title: 'FastAPI Async LLM Proxy & Streaming Gateway', path: '/stack/fastapi-async-llm-gateways' },
+    ],
   },
 };

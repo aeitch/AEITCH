@@ -67,7 +67,7 @@ export function getAllRoutes(): RouteDefinition[] {
     {
       path: '/services/custom-software',
       outputPath: 'services/custom-software/index.html',
-      title: 'Enterprise Custom Software Development Company | AEITCH',
+      title: 'Custom Software Development Company USA | AEITCH',
       description: 'Bespoke enterprise backend engineering in Go and Rust. Event-driven architectures, distributed data pipelines, and microservices built for long-term scale.',
       canonical: 'https://www.aeitch.com/services/custom-software',
       ogType: 'website',
