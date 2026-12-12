@@ -11,14 +11,15 @@ interface ServicePageProps {
   serviceId: string;
 }
 
-const SERVICE_SEO: Record<string, { title: string; description: string }> = {
+const SERVICE_SEO: Record<string, { title: string; description: string; serviceName?: string }> = {
   'product-development': {
     title: 'SaaS Product Development Company & MVP Engineering | AEITCH',
     description: 'Accelerate SaaS product development in 4–8 week sprints. We engineer scalable cloud-native architectures, type-safe full-stack platforms, and intuitive UX.',
   },
   'devops-cloud': {
-    title: 'Enterprise DevOps Consulting & Kubernetes Services | AEITCH',
-    description: 'Modernize enterprise cloud infrastructure with deterministic Terraform IaC, multi-cloud Kubernetes orchestration, automated CI/CD, and FinOps audits.',
+    title: 'DevOps & Kubernetes Consulting Services | AEITCH',
+    description: 'DevOps and Kubernetes consulting for AWS, Google Cloud and Azure: Terraform, CI/CD, GitOps delivery and cloud cost audits. Talk to an AEITCH engineer.',
+    serviceName: 'DevOps & Kubernetes Consulting Services',
   },
   'custom-software': {
     title: 'Custom Software Development Company USA | AEITCH',
@@ -29,7 +30,7 @@ const SERVICE_SEO: Record<string, { title: string; description: string }> = {
 export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
   const service: ServiceDetail = SERVICES_CONFIG[serviceId] ?? SERVICES_CONFIG['ai-automation'];
   const videoRef = useRef<HTMLVideoElement>(null);
-  const seo = SERVICE_SEO[serviceId] ?? {
+  const seo: { title: string; description: string; serviceName?: string } = SERVICE_SEO[serviceId] ?? {
     title: `${service.title} | AEITCH`,
     description: service.shortDescription,
   };
@@ -50,11 +51,15 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
         schema={{
           "@context": "https://schema.org",
           "@type": "Service",
+          "@id": `https://www.aeitch.com${service.path}#service`,
+          "name": seo.serviceName ?? service.title,
           "serviceType": service.title,
+          "url": `https://www.aeitch.com${service.path}`,
           "provider": {
             "@type": "Organization",
+            "@id": "https://www.aeitch.com/#organization",
             "name": "AEITCH",
-            "url": "https://www.aeitch.com"
+            "url": "https://www.aeitch.com/"
           },
           "areaServed": "US",
           "description": service.shortDescription
@@ -481,6 +486,32 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
               </p>
             </Link>
           </div>
+
+          {service.relatedReading && (
+            <div className="flex flex-col gap-4 pt-4 sm:pt-6">
+              <h3 className="font-sans font-normal text-[22px] sm:text-[28px] desktop:text-[30px] text-white">
+                {service.title} Guides & Blueprints
+              </h3>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 list-none p-0 m-0">
+                {service.relatedReading.map((item) => (
+                  <li key={item.path}>
+                    <Link
+                      href={item.path}
+                      className="h-full p-4 sm:p-5 rounded-xl border border-white/10 hover:border-white/30 bg-white/[0.02] hover:bg-white/[0.04] transition-all no-underline flex items-baseline gap-3"
+                    >
+                      <span
+                        className="shrink-0 w-[68px] font-poppins text-[12px] font-medium"
+                        style={{ color: service.accentColor }}
+                      >
+                        {item.type}
+                      </span>
+                      <span className="font-poppins text-[14px] sm:text-[15px] text-white/85 leading-snug">{item.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 
