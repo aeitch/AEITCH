@@ -37,7 +37,8 @@ export interface ServiceDetail {
   accentColorHex: string;
   tagBorderColor: string;
   backlightGradient: string;
-  videoSrc: string;
+  /** Square, compressed clip and first-frame poster for the service page hero */
+  heroVideo: { src: string; poster: string };
   cardActiveBorder: string;
   cardActiveBg: string;
   primaryCTA: {
@@ -72,7 +73,7 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
     accentColorHex: '#F7C059',
     tagBorderColor: 'rgba(171, 135, 73, 0.5)',
     backlightGradient: 'radial-gradient(50% 50% at 50% 50%, rgb(247, 192, 89) 0%, rgb(0, 0, 0) 100%)',
-    videoSrc: '/videos/video-53.mp4',
+    heroVideo: { src: '/videos/service-53.mp4', poster: '/videos/service-53-poster.webp' },
     cardActiveBorder: 'rgba(247, 192, 89, 0.25)',
     cardActiveBg: 'linear-gradient(180deg, rgba(247, 192, 89, 0.08) 0%, rgba(247, 192, 89, 0.02) 100%)',
     primaryCTA: {
@@ -178,7 +179,7 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
     accentColorHex: '#76E3DC',
     tagBorderColor: 'rgb(9, 61, 58)',
     backlightGradient: 'radial-gradient(50% 50% at 50% 50%, rgb(118, 227, 220) 0%, rgb(0, 0, 0) 100%)',
-    videoSrc: '/videos/video-55.mp4',
+    heroVideo: { src: '/videos/service-55.mp4', poster: '/videos/service-55-poster.webp' },
     cardActiveBorder: 'rgba(47, 194, 184, 0.25)',
     cardActiveBg: 'linear-gradient(180deg, rgba(47, 194, 184, 0.08) 0%, rgba(47, 194, 184, 0.02) 100%)',
     primaryCTA: {
@@ -248,7 +249,7 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
     accentColorHex: '#FF9CAA',
     tagBorderColor: 'rgb(79, 19, 53)',
     backlightGradient: 'radial-gradient(50% 50% at 50% 50%, rgb(255, 156, 170) 0%, rgb(0, 0, 0) 100%)',
-    videoSrc: '/videos/video-48.mp4',
+    heroVideo: { src: '/videos/service-48.mp4', poster: '/videos/service-48-poster.webp' },
     cardActiveBorder: 'rgba(252, 106, 128, 0.25)',
     cardActiveBg: 'linear-gradient(180deg, rgba(252, 106, 128, 0.08) 0%, rgba(252, 106, 128, 0.02) 100%)',
     primaryCTA: {
@@ -319,7 +320,7 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
     accentColorHex: '#74C8FC',
     tagBorderColor: 'rgb(6, 59, 92)',
     backlightGradient: 'radial-gradient(50% 50% at 50% 50%, rgb(116, 200, 252) 0%, rgb(0, 0, 0) 100%)',
-    videoSrc: '/videos/video-51.mp4',
+    heroVideo: { src: '/videos/service-51.mp4', poster: '/videos/service-51-poster.webp' },
     cardActiveBorder: 'rgba(116, 200, 252, 0.25)',
     cardActiveBg: 'linear-gradient(180deg, rgba(116, 200, 252, 0.08) 0%, rgba(116, 200, 252, 0.02) 100%)',
     primaryCTA: {

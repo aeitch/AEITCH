@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { SERVICES_CONFIG, ServiceDetail } from '../../config/servicesData';
 import { Link } from '../../router/Router';
@@ -6,6 +6,7 @@ import { SEOHead } from '../../components/seo/SEOHead';
 import { Breadcrumbs } from '../../components/common/Breadcrumbs';
 import { FAQSection } from '../../components/common/FAQSection';
 import { SERVICE_FAQS } from '../../data/serviceFaqs';
+import { ServiceHeroVideo } from '../../components/services/ServiceHeroVideo';
 import { RelatedReading } from '../../components/services/RelatedReading';
 import { buildServiceSchema } from '../../utils/serviceSchema';
 
@@ -30,7 +31,6 @@ const SERVICE_SEO: Record<string, { title: string; description: string }> = {
 
 export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
   const service: ServiceDetail = SERVICES_CONFIG[serviceId] ?? SERVICES_CONFIG['ai-automation'];
-  const videoRef = useRef<HTMLVideoElement>(null);
   const seo = SERVICE_SEO[serviceId] ?? {
     title: `${service.title} | AEITCH`,
     description: service.shortDescription,
@@ -38,9 +38,6 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {});
-    }
   }, [serviceId]);
 
   return (
@@ -80,12 +77,9 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
           />
 
           <div className="w-full flex flex-col desktop:flex-row items-center justify-between gap-10 sm:gap-12 desktop:gap-16">
-            {/* Left Column: Heading, Badges, Value Prop & CTAs */}
-            <motion.div
-              key={`hero-${service.id}`}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            {/* Left Column: Heading, Badges, Value Prop & CTAs.
+                No entrance fade: the heading is the LCP element and must be visible before JS runs. */}
+            <div
               className="flex flex-col items-center desktop:items-start text-center desktop:text-left gap-5 sm:gap-6 max-w-[680px]"
             >
 
@@ -140,14 +134,10 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
                 </svg>
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column: 3D Video Asset & Flare */}
-          <motion.div
-            key={`visual-${service.id}`}
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          <div
             className="relative flex items-center justify-center w-full max-w-[420px] sm:max-w-[480px] desktop:max-w-[540px] aspect-square"
           >
             {/* Ambient Backlight Flare */}
@@ -162,15 +152,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
               className="relative w-full max-w-[320px] sm:max-w-[380px] desktop:max-w-[440px] aspect-square rounded-[24px] sm:rounded-[32px] overflow-hidden bg-black/60 shadow-[0_16px_50px_rgba(0,0,0,0.8)] backdrop-blur-md flex items-center justify-center border"
               style={{ borderColor: service.cardActiveBorder }}
             >
-              <video
-                ref={videoRef}
-                src={service.videoSrc}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover transform scale-105"
-              />
+              <ServiceHeroVideo src={service.heroVideo.src} poster={service.heroVideo.poster} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
 
               {/* Live Badge Overlay */}
@@ -187,7 +169,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
                 </span>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
         </div>
       </section>
