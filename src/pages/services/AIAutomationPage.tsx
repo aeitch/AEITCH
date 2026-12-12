@@ -6,6 +6,8 @@ import { SEOHead } from '../../components/seo/SEOHead';
 import { Breadcrumbs } from '../../components/common/Breadcrumbs';
 import { FAQSection } from '../../components/common/FAQSection';
 import { SERVICE_FAQS } from '../../data/serviceFaqs';
+import { RelatedReading } from '../../components/services/RelatedReading';
+import { buildServiceSchema } from '../../utils/serviceSchema';
 
 export const AIAutomationPage: React.FC = () => {
   const service = SERVICES_CONFIG['ai-automation'];
@@ -24,18 +26,10 @@ export const AIAutomationPage: React.FC = () => {
         title="AI Automation Consulting & Integration Services | AEITCH"
         description="AI automation consulting and integration services for enterprises: autonomous agents, private RAG retrieval and custom LLM pipelines built with zero data leakage."
         canonicalPath="/services/ai-automation"
-        schema={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "serviceType": "Enterprise AI Automation Agency",
-          "provider": {
-            "@type": "Organization",
-            "name": "AEITCH",
-            "url": "https://www.aeitch.com"
-          },
-          "areaServed": "US",
-          "description": "Multi-agent autonomous swarms, enterprise RAG, hybrid semantic vector search, and intelligent workflow automation."
-        }}
+        schema={buildServiceSchema(
+          service,
+          'Multi-agent autonomous swarms, enterprise RAG, hybrid semantic vector search, and intelligent workflow automation.'
+        )}
       />
       {/* Top Background Flare & Ambient Lighting */}
       <div
@@ -424,6 +418,8 @@ export const AIAutomationPage: React.FC = () => {
               </p>
             </Link>
           </div>
+
+          <RelatedReading service={service} />
         </div>
       </section>
 
