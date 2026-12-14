@@ -1,39 +1,19 @@
 import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
 import { Link } from '../../router/Router';
 import { SEOHead } from '../../components/seo/SEOHead';
 import { Breadcrumbs } from '../../components/common/Breadcrumbs';
+import { StorySection } from '../../components/about/StorySection';
+import { ValuesSection } from '../../components/about/ValuesSection';
+import { TeamSection } from '../../components/about/TeamSection';
+import { LifeSection } from '../../components/about/LifeSection';
 
 export const AboutPage: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const values = [
-    {
-      title: 'Humans Behind AI',
-      desc: 'AI does not replace human insight; it magnifies it. We pair senior software architects with cutting-edge autonomous tooling to achieve unprecedented engineering leverage.',
-      color: '#F7C059',
-    },
-    {
-      title: 'Zero Bloat, Zero Lock-In',
-      desc: 'We engineer type-safe, modular, open-standard architectures. You own 100% of your source code, infrastructure templates, and IP with zero vendor lock-in.',
-      color: '#76E3DC',
-    },
-    {
-      title: 'Production Resilience First',
-      desc: 'We treat uptime, latency SLAs, deterministic testing, and fault isolation as foundational constraints, never afterthoughts.',
-      color: '#FF9CAA',
-    },
-    {
-      title: 'Extreme Velocity with Craft',
-      desc: 'We compress quarters of roadmap into high-velocity 2-week delivery cycles without ever sacrificing code quality or system security.',
-      color: '#74C8FC',
-    },
-  ];
-
   return (
-    <div className="relative min-h-screen bg-black text-white selection:bg-white selection:text-black overflow-hidden select-none">
+    <div className="relative min-h-screen bg-black text-white selection:bg-white selection:text-black overflow-x-clip select-none">
       <SEOHead
         title="About AEITCH — Engineering Collective Behind Intelligent Systems"
         description="AEITCH SMC PVT LTD is an engineering collective uniting senior software architects with cutting-edge autonomous AI systems to build production-grade architectures."
@@ -69,6 +49,24 @@ export const AboutPage: React.FC = () => {
             <p className="font-poppins text-white/70 text-[14.5px] sm:text-[17px] leading-relaxed">
               AEITCH (legally registered as <strong>AEITCH SMC PVT LTD</strong>) is an enterprise engineering collective architecting autonomous AI agent systems, full-cycle SaaS products, resilient multi-cloud backbones, and bespoke high-throughput software for forward-thinking organizations worldwide.
             </p>
+
+            <nav aria-label="On this page" className="flex flex-wrap justify-center gap-2 pt-1">
+              {[
+                { href: '#story', label: 'Our Story', color: 'rgb(255, 156, 170)' },
+                { href: '#values', label: 'Values', color: 'rgb(247, 192, 89)' },
+                { href: '#team', label: 'Team', color: 'rgb(118, 227, 220)' },
+                { href: '#life', label: 'Life at AEITCH', color: 'rgb(116, 200, 252)' },
+              ].map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] hover:border-white/20 font-poppins text-[13px] text-white/80 no-underline transition-colors"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: l.color }} />
+                  {l.label}
+                </a>
+              ))}
+            </nav>
           </div>
 
           {/* Entity Profile & Corporate Overview Card */}
@@ -96,53 +94,30 @@ export const AboutPage: React.FC = () => {
                 <a href="https://wa.me/923184055723" target="_blank" rel="noopener noreferrer" className="text-white hover:underline">+92 318 4055723</a>
               </div>
               <div>
+                <span className="block text-white/40 text-[11.5px] sm:text-[12px]">Founded</span>
+                <span className="text-white">2021 · Team based in Pakistan</span>
+              </div>
+              <div>
                 <span className="block text-white/40 text-[11.5px] sm:text-[12px]">Key Markets Served</span>
                 <span className="text-white">United States & Global B2B</span>
+              </div>
+              <div>
+                <span className="block text-white/40 text-[11.5px] sm:text-[12px]">Sister Company</span>
+                <span className="text-white">Parkkaro · peer-to-peer parking</span>
               </div>
             </div>
           </div>
 
-          {/* Core Values Grid (with the 4 service color accents) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 desktop:gap-8">
-            {values.map((v, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.2 }}
-                className="group relative rounded-2xl p-5 sm:p-7 desktop:p-8 bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all duration-300 flex flex-col gap-3.5 sm:gap-4 overflow-hidden shadow-xl"
-              >
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                  style={{
-                    background: `radial-gradient(500px circle at top left, ${v.color}15, transparent 70%)`,
-                  }}
-                />
+        </div>
+      </section>
 
-                <div className="relative z-10 flex items-center justify-between">
-                  <div
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center border font-mono font-bold text-[13px] sm:text-[14px]"
-                    style={{
-                      backgroundColor: `${v.color}15`,
-                      borderColor: `${v.color}30`,
-                      color: v.color,
-                    }}
-                  >
-                    0{idx + 1}
-                  </div>
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: v.color }} />
-                </div>
+      <StorySection />
+      <ValuesSection />
+      <TeamSection />
+      <LifeSection />
 
-                <h3 className="relative z-10 font-sans font-normal text-[20px] sm:text-[24px] desktop:text-[26px] text-white">
-                  {v.title}
-                </h3>
-
-                <p className="relative z-10 font-poppins text-[14px] sm:text-[15px] text-white/65 leading-relaxed">
-                  {v.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-
+      <section className="relative z-10 w-full pt-8 pb-20 sm:pb-24 desktop:pb-28 px-4 sm:px-6 tablet:px-12 desktop:px-[80px]">
+        <div className="w-full max-w-[1440px] mx-auto">
           {/* CTA Box */}
           <div className="relative rounded-[24px] sm:rounded-[28px] p-6 sm:p-10 desktop:p-14 border border-white/10 bg-gradient-to-b from-white/[0.03] to-transparent text-center flex flex-col items-center gap-5 sm:gap-6 max-w-[900px] mx-auto w-full">
             <h2 className="font-sans font-normal text-[24px] sm:text-[34px] desktop:text-[38px] text-white tracking-tight">
