@@ -762,7 +762,7 @@ jobs:
   {
     slug: 'kubernetes-consulting-services-guide',
     title: 'Kubernetes Consulting Services: What to Expect for Single-Cloud and Multi-Cloud Clusters',
-    seoTitle: 'Kubernetes Consulting Services: Scope & Multi-Cloud | AEITCH',
+    seoTitle: 'Kubernetes Consulting Guide: Scope, Multi-Cloud & Cost | AEITCH',
     metaDescription: 'What Kubernetes consulting services cover: cluster design, setup and management, multi-cloud trade-offs, AI workloads, pricing models and questions to ask.',
     publishDate: '2026-12-16',
     readTime: '9 min read',
