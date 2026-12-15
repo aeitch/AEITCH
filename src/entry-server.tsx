@@ -146,6 +146,15 @@ export function getAllRoutes(): RouteDefinition[] {
       isCanonical200: true,
     },
     {
+      path: '/usa',
+      outputPath: 'usa/index.html',
+      title: 'US DevOps, AI Automation & Software Engineering | AEITCH',
+      description: 'DevOps consulting, AI automation and custom software for US startups and enterprises, with US business-hours overlap and full IP ownership.',
+      canonical: 'https://www.aeitch.com/usa',
+      ogType: 'website',
+      isCanonical200: true,
+    },
+    {
       path: '/case-studies',
       outputPath: 'case-studies/index.html',
       title: 'Engineering Case Studies & Production Benchmarks | AEITCH',

@@ -25,6 +25,7 @@ const ROUTE_SOURCE_MAP = {
   '/case-studies': 'src/data/caseStudies.ts',
   '/privacy-policy': 'src/pages/legal/PrivacyPolicyPage.tsx',
   '/terms-of-service': 'src/pages/legal/TermsOfServicePage.tsx',
+  '/usa': 'src/pages/usa/USALandingPage.tsx',
 };
 
 function getGitLastMod(filePath) {

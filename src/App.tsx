@@ -16,6 +16,7 @@ import { NotFoundPage } from './pages/notfound/NotFoundPage';
 import { InsightsPage } from './pages/insights/InsightsPage';
 import { PrivacyPolicyPage } from './pages/legal/PrivacyPolicyPage';
 import { TermsOfServicePage } from './pages/legal/TermsOfServicePage';
+import { USALandingPage } from './pages/usa/USALandingPage';
 import { InsightDetailPage } from './pages/insights/InsightDetailPage';
 import { StackHubPage } from './pages/stack/StackHubPage';
 import { StackDetailPage } from './pages/stack/StackDetailPage';
@@ -71,6 +72,7 @@ const AppContent: React.FC = () => {
     '/stack',
     '/privacy-policy',
     '/terms-of-service',
+    '/usa',
   ];
 
   const insightPaths = INSIGHTS_ARTICLES.map((a) => `/insights/${a.slug}`);
@@ -101,6 +103,7 @@ const AppContent: React.FC = () => {
         <Route path="/stack" element={<StackHubPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms-of-service" element={<TermsOfServicePage />} />
+        <Route path="/usa" element={<USALandingPage />} />
 
         {/* Dynamic Insight Article Routes */}
         {INSIGHTS_ARTICLES.map((article) => (

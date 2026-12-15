@@ -137,6 +137,14 @@ export const Footer: React.FC = () => {
                   Engagement Models
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/usa"
+                  className="font-poppins text-[14px] text-white/70 hover:text-white transition-colors duration-200 no-underline"
+                >
+                  For US Companies
+                </Link>
+              </li>
             </ul>
           </div>
 
