@@ -759,4 +759,147 @@ jobs:
       ],
     },
   },
+  {
+    slug: 'kubernetes-consulting-services-guide',
+    title: 'Kubernetes Consulting Services: What to Expect for Single-Cloud and Multi-Cloud Clusters',
+    seoTitle: 'Kubernetes Consulting Services: Scope & Multi-Cloud | AEITCH',
+    metaDescription: 'What Kubernetes consulting services cover: cluster design, setup and management, multi-cloud trade-offs, AI workloads, pricing models and questions to ask.',
+    publishDate: '2026-12-16',
+    readTime: '9 min read',
+    authorByline: 'AEITCH DevOps & Cloud Pod',
+    pillarService: {
+      name: 'DevOps Consulting & Cloud',
+      path: '/services/devops-cloud',
+    },
+    category: 'DevOps & Delivery Engineering',
+    summaryBox: {
+      coreTakeaway:
+        'Most teams do not need a bigger cluster, they need a simpler one that their own engineers can run. Good Kubernetes consulting starts from your workloads, picks the least complex setup that fits, and leaves you with a platform your team owns.',
+      keyPoints: [
+        'Start with an assessment of your workloads, traffic and team skills before choosing cluster size, cloud or tooling.',
+        'Use a managed control plane (EKS, GKE or AKS) unless you have a specific reason not to.',
+        'Only go multi-cloud when a real requirement (customers, regulation, resilience or cost) needs it: it adds operational work.',
+        'Make GitOps, observability and autoscaling part of the first release, and insist on runbooks and training at handover.',
+      ],
+    },
+    content: {
+      lead:
+        'Kubernetes is now the default way to run containers in production, but running it well is still hard. Clusters drift, costs creep up, upgrades get postponed and only one engineer knows how the networking works. This guide explains what Kubernetes consulting services should include, when a multi-cloud setup is worth it, how startups and AI teams should approach Kubernetes, and what to ask before you hire a partner.',
+      sections: [
+        {
+          heading: 'What a Kubernetes engagement covers',
+          paragraphs: [
+            'A complete engagement covers five areas, whether you are starting fresh or fixing an existing cluster.',
+            'Assessment: a review of your services, traffic patterns, current infrastructure, security setup and team skills, ending with a written recommendation.',
+            'Cluster design: managed or self-managed control plane, node pools, networking, ingress, storage, identity and access, and how environments (staging, production) are separated.',
+            'Setup: the cluster built as infrastructure as code, usually with Terraform, so it can be recreated and reviewed like any other code.',
+            'Platform tooling: GitOps delivery with Argo CD or Flux, metrics, logs and alerts, autoscaling, secrets management and policy checks.',
+            'Handover and management: runbooks, upgrade plans and training, plus optional ongoing management if your team does not want to run the cluster day to day.',
+          ],
+        },
+        {
+          heading: 'Signs you need outside Kubernetes help',
+          paragraphs: [
+            '1. Your cluster is several minor versions behind because upgrades feel risky.',
+            '2. Cloud bills keep rising and nobody can say which workloads drive the cost.',
+            '3. Deployments are still manual kubectl commands rather than a pipeline.',
+            '4. Only one person understands the networking, ingress or certificates.',
+            '5. You are about to move from virtual machines to containers, or add a second cloud, and want to avoid rebuilding later.',
+          ],
+        },
+        {
+          heading: 'Single cloud or multi-cloud Kubernetes?',
+          paragraphs: [
+            'Multi-cloud Kubernetes is popular in conference talks, but it is not the right default. Running clusters across AWS, Google Cloud and Azure gives you more options, and also more networking, identity, monitoring and cost work. The table below is a rough guide.',
+          ],
+          comparisonTable: {
+            headers: ['Situation', 'Single cloud, managed Kubernetes', 'Multi-cloud Kubernetes'],
+            rows: [
+              ['Early-stage product, one main market', 'Usually the right choice', 'Usually too much overhead'],
+              ['Enterprise customers require a specific cloud', 'May lose deals', 'Worth considering'],
+              ['Regulation or data residency in several regions', 'Possible with multiple regions of one cloud', 'Useful when one cloud cannot cover every region'],
+              ['Resilience against a full provider outage', 'Multi-region on one cloud covers most cases', 'Strongest protection, highest operating cost'],
+              ['Team size', 'Small teams can run it', 'Needs dedicated platform engineering time'],
+            ],
+          },
+        },
+        {
+          heading: 'Kubernetes for startups: start small',
+          paragraphs: [
+            'For a startup, the goal is a cluster that a small team can understand and upgrade without fear. That usually means one managed cluster per environment, a small number of node pools, GitOps from day one and sensible autoscaling, rather than a service mesh and five add-ons before the first customer.',
+            'It is worth asking whether you need Kubernetes yet at all. A single service with steady traffic can run well on a simpler platform, and moving to Kubernetes later is straightforward if the application is already containerised and configured through environment variables.',
+          ],
+        },
+        {
+          heading: 'Managed Kubernetes for AI workloads',
+          paragraphs: [
+            'AI and machine learning workloads add their own requirements: GPU node pools that scale to zero when idle, queues for batch inference, separate scaling rules for latency-sensitive APIs, and careful cost tracking because GPU time is expensive.',
+            'The example below scales an inference API on CPU usage between a small minimum and a capped maximum, which keeps response times steady without runaway cost. GPU-based scaling usually adds custom metrics such as queue length or GPU utilisation.',
+          ],
+          codeSnippet: {
+            language: 'yaml',
+            caption: 'A HorizontalPodAutoscaler for an inference API, with a floor and a ceiling',
+            code: `apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: inference-api
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: inference-api
+  minReplicas: 2
+  maxReplicas: 20
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 65`,
+          },
+        },
+        {
+          heading: 'How these engagements are usually priced',
+          paragraphs: [
+            'Most partners offer three models: a fixed-price assessment, a fixed-scope build for a defined cluster setup, or ongoing management billed monthly. The main cost drivers are the number of clusters and environments, how much already exists, compliance requirements, and whether you need multi-cloud.',
+            'Ask for the deliverables of each phase in writing, and make sure handover, documentation and training are included rather than sold later. You can see how AEITCH structures engagements on our engagement models page.',
+          ],
+        },
+        {
+          heading: 'Questions to ask before you hire a Kubernetes partner',
+          paragraphs: [
+            '1. Will the cluster be defined as code in our own repositories and cloud account?',
+            '2. Which managed service do you recommend for us, and why?',
+            '3. How will upgrades be handled, and how often?',
+            '4. How will we see what each workload costs?',
+            '5. What do we receive at handover, and can our own engineers run the platform without you?',
+            'If you would like an outside view of your current setup, our DevOps & Cloud team runs Kubernetes assessments as part of our Kubernetes consulting services, and our multi-cloud Kubernetes blueprint shows how we approach larger platforms.',
+          ],
+        },
+      ],
+      references: [
+        {
+          title: 'Kubernetes documentation: production environment',
+          url: 'https://kubernetes.io/docs/setup/production-environment/',
+          annotation: 'Official guidance on running Kubernetes clusters in production.',
+        },
+        {
+          title: 'Kubernetes documentation: Horizontal Pod Autoscaling',
+          url: 'https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/',
+          annotation: 'How the HorizontalPodAutoscaler used in the example works.',
+        },
+        {
+          title: 'Argo CD documentation',
+          url: 'https://argo-cd.readthedocs.io',
+          annotation: 'Declarative GitOps continuous delivery for Kubernetes.',
+        },
+        {
+          title: 'Cloud Native Computing Foundation (CNCF)',
+          url: 'https://www.cncf.io',
+          annotation: 'The foundation that hosts Kubernetes and related cloud-native projects.',
+        },
+      ],
+    },
+  },
 ];
