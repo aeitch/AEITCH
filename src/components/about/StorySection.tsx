@@ -20,7 +20,7 @@ export const StorySection: React.FC = () => (
               <span className="text-white/60">to a full-stack product studio</span>
             </>
           }
-          lead="AEITCH started in 2021 with one focus: senior DevOps talent. Five years on we run four service lines, ship products for US companies and build our own."
+          lead="AEITCH started in 2022 with one focus: senior DevOps talent. Four years on we run four service lines, ship products for US companies and build our own."
         />
 
         <Reveal delay={0.1} className="grid grid-cols-2 gap-3 sm:gap-4">

@@ -95,7 +95,7 @@ export const AboutPage: React.FC = () => {
               </div>
               <div>
                 <span className="block text-white/40 text-[11.5px] sm:text-[12px]">Founded</span>
-                <span className="text-white">2021 · Team based in Pakistan</span>
+                <span className="text-white">2022 · Team based in Pakistan</span>
               </div>
               <div>
                 <span className="block text-white/40 text-[11.5px] sm:text-[12px]">Key Markets Served</span>

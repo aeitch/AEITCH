@@ -25,7 +25,7 @@ export interface AboutStat {
 }
 
 export const ABOUT_STATS: AboutStat[] = [
-  { value: '2021', label: 'Founded', accent: 'coral' },
+  { value: '2022', label: 'Founded', accent: 'coral' },
   { value: '5+', label: 'US products shipped', accent: 'teal' },
   { value: '150+', label: 'Websites delivered', accent: 'blue' },
   { value: 'PK → US', label: 'Built in Pakistan, serving the USA', accent: 'amber' },
@@ -48,7 +48,7 @@ export interface StoryChapter {
 export const STORY_CHAPTERS: StoryChapter[] = [
   {
     id: 'founded',
-    when: '2021',
+    when: '2022',
     title: 'Founded as a staff augmentation partner',
     body: 'AEITCH started by placing Senior DevOps Engineers inside product teams that needed experienced people who could own infrastructure from day one.',
     accents: ['coral'],
