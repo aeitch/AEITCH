@@ -9,6 +9,7 @@ import { SERVICE_FAQS } from '../../data/serviceFaqs';
 import { ServiceHeroVideo } from '../../components/services/ServiceHeroVideo';
 import { RelatedReading } from '../../components/services/RelatedReading';
 import { buildServiceSchema } from '../../utils/serviceSchema';
+import { withAlpha } from '../../utils/color';
 
 interface ServicePageProps {
   serviceId: string;
@@ -223,16 +224,19 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
                 key={idx}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.2 }}
-                className="group relative rounded-2xl p-5 sm:p-7 desktop:p-8 bg-white/[0.02] border border-white/10 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-lg"
-                style={{
-                  borderColor: 'rgba(255, 255, 255, 0.08)',
-                }}
+                className="group relative rounded-2xl p-5 sm:p-7 desktop:p-8 bg-white/[0.02] border border-white/10 hover:border-[color:var(--accent-border)] transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-lg"
+                style={
+                  {
+                    '--accent': service.accentColor,
+                    '--accent-border': withAlpha(service.accentColor, 0.4),
+                  } as React.CSSProperties
+                }
               >
                 {/* Subtle Themed Hover Background Glow */}
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                   style={{
-                    background: `radial-gradient(600px circle at top left, ${service.accentColor}15, transparent 70%)`,
+                    background: `radial-gradient(600px circle at top left, ${withAlpha(service.accentColor, 0.08)}, transparent 70%)`,
                   }}
                 />
 
@@ -241,8 +245,8 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
                     <div
                       className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center border"
                       style={{
-                        backgroundColor: `${service.accentColor}15`,
-                        borderColor: `${service.accentColor}30`,
+                        backgroundColor: withAlpha(service.accentColor, 0.1),
+                        borderColor: withAlpha(service.accentColor, 0.2),
                         color: service.accentColor,
                       }}
                     >
@@ -256,7 +260,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
                   </div>
 
                   <h3
-                    className="font-poppins font-semibold text-[18px] sm:text-[20px] text-white transition-colors"
+                    className="font-poppins font-semibold text-[18px] sm:text-[20px] text-white group-hover:text-[color:var(--accent)] transition-colors"
                   >
                     {cap.title}
                   </h3>
@@ -414,7 +418,15 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
               Explore Complementary Engineering Capabilities
             </h3>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div
+            className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6"
+            style={
+              {
+                '--accent': service.accentColor,
+                '--accent-border': withAlpha(service.accentColor, 0.4),
+              } as React.CSSProperties
+            }
+          >
             <Link
               href="/services/ai-automation"
               className="p-5 sm:p-6 rounded-xl border border-white/10 hover:border-[#F7C059]/40 bg-white/[0.02] hover:bg-white/[0.04] transition-all no-underline group flex flex-col gap-2.5 sm:gap-3"
@@ -430,10 +442,10 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
 
             <Link
               href="/solutions"
-              className="p-5 sm:p-6 rounded-xl border border-white/10 hover:border-white/30 bg-white/[0.02] hover:bg-white/[0.04] transition-all no-underline group flex flex-col gap-2.5 sm:gap-3"
+              className="p-5 sm:p-6 rounded-xl border border-white/10 hover:border-[color:var(--accent-border)] bg-white/[0.02] hover:bg-white/[0.04] transition-all no-underline group flex flex-col gap-2.5 sm:gap-3"
             >
-              <span className="text-white/60 font-poppins text-[13px] font-medium">Enterprise Solutions</span>
-              <h4 className="font-sans text-[17px] sm:text-[18px] text-white group-hover:text-white transition-colors">
+              <span className="text-[color:var(--accent)] font-poppins text-[13px] font-medium">Enterprise Solutions</span>
+              <h4 className="font-sans text-[17px] sm:text-[18px] text-white group-hover:text-[color:var(--accent)] transition-colors">
                 Full-Lifecycle Software Solutions
               </h4>
               <p className="font-poppins text-white/60 text-[13.5px] sm:text-[14px] leading-relaxed">
@@ -443,10 +455,10 @@ export const ServicePage: React.FC<ServicePageProps> = ({ serviceId }) => {
 
             <Link
               href="/pricing"
-              className="p-5 sm:p-6 rounded-xl border border-white/10 hover:border-white/30 bg-white/[0.02] hover:bg-white/[0.04] transition-all no-underline group flex flex-col gap-2.5 sm:gap-3"
+              className="p-5 sm:p-6 rounded-xl border border-white/10 hover:border-[color:var(--accent-border)] bg-white/[0.02] hover:bg-white/[0.04] transition-all no-underline group flex flex-col gap-2.5 sm:gap-3"
             >
-              <span className="text-white/60 font-poppins text-[13px] font-medium">Engagement Models</span>
-              <h4 className="font-sans text-[17px] sm:text-[18px] text-white group-hover:text-white transition-colors">
+              <span className="text-[color:var(--accent)] font-poppins text-[13px] font-medium">Engagement Models</span>
+              <h4 className="font-sans text-[17px] sm:text-[18px] text-white group-hover:text-[color:var(--accent)] transition-colors">
                 Flexible Pods, Sprints & Audits
               </h4>
               <p className="font-poppins text-white/60 text-[13.5px] sm:text-[14px] leading-relaxed">
