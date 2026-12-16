@@ -21,7 +21,7 @@ export const AIAutomationPage: React.FC = () => {
     <div className="relative min-h-screen bg-black text-white selection:bg-[#F7C059] selection:text-black overflow-hidden">
       <SEOHead
         title="AI Automation Consulting & Integration Services | AEITCH"
-        description="AI automation consulting and integration services for enterprises: autonomous agents, private RAG retrieval and custom LLM pipelines built with zero data leakage."
+        description="AI automation consulting and custom agentic AI development for enterprises: autonomous agents, private RAG and LLM integrations with zero data leakage."
         canonicalPath="/services/ai-automation"
         schema={buildServiceSchema(
           service,

@@ -41,7 +41,7 @@ export function getAllRoutes(): RouteDefinition[] {
       path: '/services/ai-automation',
       outputPath: 'services/ai-automation/index.html',
       title: 'AI Automation Consulting & Integration Services | AEITCH',
-      description: 'AI automation consulting and integration services for enterprises: autonomous agents, private RAG retrieval and custom LLM pipelines built with zero data leakage.',
+      description: 'AI automation consulting and custom agentic AI development for enterprises: autonomous agents, private RAG and LLM integrations with zero data leakage.',
       canonical: 'https://www.aeitch.com/services/ai-automation',
       ogType: 'website',
       isCanonical200: true,
