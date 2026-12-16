@@ -290,7 +290,7 @@ export const PricingPage: React.FC = () => {
                     href={tier.ctaHref}
                     className="w-full inline-flex items-center justify-center gap-2 font-poppins font-semibold text-[13.5px] sm:text-[14px] px-6 py-3 rounded-full transition-all hover:opacity-90 no-underline shadow-md"
                     style={{
-                      backgroundColor: tier.highlight ? tier.color : 'white',
+                      backgroundColor: 'white',
                       color: 'black',
                     }}
                   >
