@@ -99,7 +99,7 @@ export const AIAutomationPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center desktop:justify-start gap-3.5 sm:gap-4 pt-2 w-full sm:w-auto">
               <Link
                 href="/contact?service=ai-automation#contact-form"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-black font-poppins font-semibold text-[14px] px-6 py-3 rounded-full shadow-[0_0_25px_rgba(247,192,89,0.35)] hover:scale-[1.03] active:scale-[0.98] transition-all no-underline"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-black font-poppins font-semibold text-[14px] px-6 py-3 rounded-full hover:scale-[1.03] active:scale-[0.98] transition-all no-underline"
                 style={{ backgroundColor: service.accentColor }}
               >
                 <span>Schedule AI Strategy Call</span>
@@ -133,8 +133,9 @@ export const AIAutomationPage: React.FC = () => {
             />
 
             {/* Video Container Card */}
-            <div className="relative w-full max-w-[320px] sm:max-w-[380px] desktop:max-w-[440px] aspect-square rounded-[24px] sm:rounded-[32px] overflow-hidden border border-[#F7C059]/30 bg-black/60 shadow-[0_16px_50px_rgba(0,0,0,0.8)] backdrop-blur-md flex items-center justify-center">
-              <ServiceHeroVideo src={service.heroVideo.src} poster={service.heroVideo.poster} />
+            <div className="relative w-full max-w-[320px] sm:max-w-[380px] desktop:max-w-[440px] aspect-square rounded-[24px] sm:rounded-[32px] overflow-hidden border border-[#F7C059]/30 bg-black shadow-[0_16px_50px_rgba(0,0,0,0.8)] backdrop-blur-md flex items-center justify-center">
+              {/* This video's shape fills the full frame height, so it is shown smaller than the others to avoid clipping. */}
+              <ServiceHeroVideo src={service.heroVideo.src} poster={service.heroVideo.poster} scaleClassName="scale-[0.85]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
 
               {/* Live Badge Overlay */}
@@ -433,7 +434,7 @@ export const AIAutomationPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2 w-full sm:w-auto">
             <Link
               href="/contact?service=ai-automation#contact-form"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-black font-poppins font-semibold text-[14.5px] px-8 py-3.5 rounded-full shadow-[0_0_30px_rgba(247,192,89,0.4)] hover:scale-105 active:scale-95 transition-all no-underline"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-black font-poppins font-semibold text-[14.5px] px-8 py-3.5 rounded-full hover:scale-105 active:scale-95 transition-all no-underline"
               style={{ backgroundColor: service.accentColor }}
             >
               <span>Get in Touch with AEITCH</span>

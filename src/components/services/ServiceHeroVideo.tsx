@@ -4,7 +4,11 @@ import React, { useEffect, useRef } from 'react';
  * Decorative looping hero video. Only the poster loads up front; the video is
  * fetched and played once it is on screen, and never for reduced-motion users.
  */
-export const ServiceHeroVideo: React.FC<{ src: string; poster: string }> = ({ src, poster }) => {
+export const ServiceHeroVideo: React.FC<{ src: string; poster: string; scaleClassName?: string }> = ({
+  src,
+  poster,
+  scaleClassName = 'scale-105',
+}) => {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -34,7 +38,7 @@ export const ServiceHeroVideo: React.FC<{ src: string; poster: string }> = ({ sr
       muted
       playsInline
       aria-hidden="true"
-      className="w-full h-full object-cover transform scale-105"
+      className={`w-full h-full object-cover transform ${scaleClassName}`}
     />
   );
 };
