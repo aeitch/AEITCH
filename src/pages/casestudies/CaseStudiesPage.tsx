@@ -12,8 +12,8 @@ export const CaseStudiesPage: React.FC = () => {
   return (
     <div className="relative min-h-screen bg-black text-white selection:bg-white selection:text-black overflow-hidden select-none">
       <SEOHead
-        title="Engineering Case Studies & Production Benchmarks | AEITCH"
-        description="Explore how AEITCH deploys mission-critical software across autonomous AI, full-stack product development, cloud backbones, and bespoke systems."
+        title="Engineering Reference Architectures & Case Studies | AEITCH"
+        description="Reference architectures for agentic AI, SaaS, Kubernetes and low-latency backends: design decisions, stacks and target benchmarks."
         canonicalPath="/case-studies"
       />
       {/* Top Ambient Glow */}
@@ -33,7 +33,7 @@ export const CaseStudiesPage: React.FC = () => {
             </span>
             <h1 className="font-sans font-normal text-[30px] sm:text-[44px] tablet:text-[52px] leading-[1.08] tracking-[-0.03em] text-white">
               Engineering Case Studies & <br />
-              <span className="text-white/90">Production Benchmarks</span>
+              <span className="text-white/90">Reference Architectures</span>
             </h1>
             <p className="font-poppins text-white/70 text-[14.5px] sm:text-[17px] leading-relaxed">
               Explore how AEITCH deploys mission-critical software across autonomous AI, full-stack product development, cloud backbones, and bespoke systems.

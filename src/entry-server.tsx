@@ -15,6 +15,7 @@ export interface RouteDefinition {
   noindex?: boolean;
   ogType?: 'website' | 'article';
   isCanonical200: boolean;
+  lastmod?: string; // per-page date for the sitemap (articles)
 }
 
 export interface RenderResult {
@@ -76,8 +77,8 @@ export function getAllRoutes(): RouteDefinition[] {
     {
       path: '/solutions',
       outputPath: 'solutions/index.html',
-      title: 'Enterprise Software Solutions & Architecture | AEITCH',
-      description: 'Explore purpose-built enterprise engineering solutions: autonomous agent swarms, cloud backbones, low-latency transaction engines, and modern SaaS platforms.',
+      title: 'Engineering Solutions: AI Agents, Cloud, SaaS | AEITCH',
+      description: 'Purpose-built engineering solutions: AI agent systems, cloud and Kubernetes platforms, low-latency transaction engines and SaaS products.',
       canonical: 'https://www.aeitch.com/solutions',
       ogType: 'website',
       isCanonical200: true,
@@ -94,8 +95,8 @@ export function getAllRoutes(): RouteDefinition[] {
     {
       path: '/pricing',
       outputPath: 'pricing/index.html',
-      title: 'Engagement Models & Engineering Delivery | AEITCH',
-      description: 'Explore AEITCH engagement models: technical audits, AI proof-of-value pilots, 4-8 week MVP sprints, dedicated engineering pods, and managed LLMOps & SRE.',
+      title: 'Engineering Engagement Models & Pricing Options | AEITCH',
+      description: 'Compare AEITCH engagement models: technical audits, AI pilots, 4-8 week MVP sprints, dedicated engineering pods and managed SRE. Ask for a scoped quote.',
       canonical: 'https://www.aeitch.com/pricing',
       ogType: 'website',
       isCanonical200: true,
@@ -157,8 +158,8 @@ export function getAllRoutes(): RouteDefinition[] {
     {
       path: '/case-studies',
       outputPath: 'case-studies/index.html',
-      title: 'Engineering Case Studies & Production Benchmarks | AEITCH',
-      description: 'Explore how AEITCH deploys mission-critical software across autonomous AI, full-stack product development, cloud backbones, and bespoke systems.',
+      title: 'Engineering Reference Architectures & Case Studies | AEITCH',
+      description: 'Reference architectures for agentic AI, SaaS, Kubernetes and low-latency backends: design decisions, stacks and target benchmarks.',
       canonical: 'https://www.aeitch.com/case-studies',
       ogType: 'website',
       isCanonical200: true,
@@ -183,6 +184,7 @@ export function getAllRoutes(): RouteDefinition[] {
     canonical: `https://www.aeitch.com/insights/${article.slug}`,
     ogType: 'article',
     isCanonical200: true,
+    lastmod: article.updatedDate ?? article.publishDate,
   }));
 
   const stackRoutes: RouteDefinition[] = STACK_PAGES.map((stack) => ({

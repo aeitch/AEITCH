@@ -34,7 +34,7 @@ export const InsightDetailPage: React.FC<InsightDetailPageProps> = ({ slug }) =>
     headline: article.title,
     description: article.metaDescription,
     datePublished: article.publishDate,
-    dateModified: article.publishDate,
+    dateModified: article.updatedDate ?? article.publishDate,
     author: {
       '@type': 'Organization',
       name: 'AEITCH SMC PVT LTD',

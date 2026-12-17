@@ -87,7 +87,7 @@ async function generateSitemap() {
       else sourceFile = 'src/App.tsx';
     }
 
-    const lastmod = getGitLastMod(sourceFile);
+    const lastmod = route.lastmod ?? getGitLastMod(sourceFile);
     const priority = getPriority(route.path);
     const changefreq = getChangeFreq(route.path);
 

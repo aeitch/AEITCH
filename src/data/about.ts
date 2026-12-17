@@ -230,9 +230,8 @@ export const LIFE_MOMENTS: LifeMoment[] = [
     id: 'pixelated-arena',
     kind: 'Event',
     title: 'A Day at Pixelated Arena',
-    when: 'Oct 2026', // TODO(content): placeholder date, confirm the real one
+    when: 'Oct 2026',
     location: 'Rawalpindi',
-    // TODO(content): placeholder description, to be rewritten by the team
     body: 'Laptops closed, game faces on. A full day of physical challenges, friendly rivalries and team games, ending with plenty of bragging rights.',
     accent: 'coral',
     photos: [
@@ -244,8 +243,7 @@ export const LIFE_MOMENTS: LifeMoment[] = [
     id: 'company-dinner',
     kind: 'Event',
     title: 'Company Dinner',
-    when: 'Sep 2026', // TODO(content): placeholder date, confirm the real one
-    // TODO(content): placeholder description, to be rewritten by the team
+    when: 'Sep 2026',
     body: 'The whole team around one table: good food, long conversations and a chance to celebrate how far we’ve come together.',
     accent: 'amber',
     photos: [

@@ -4,6 +4,7 @@ export interface InsightArticle {
   seoTitle: string;
   metaDescription: string;
   publishDate: string; // ISO date string e.g. "2026-11-20"
+  updatedDate?: string; // set only when the article content is meaningfully revised
   readTime: string;
   authorByline: string;
   pillarService: {
@@ -532,8 +533,8 @@ spec:
   {
     slug: 'generative-engine-optimization-ai-search',
     title: 'Generative Engine Optimization: How to Get Cited by AI Search',
-    seoTitle: 'Generative Engine Optimization (GEO): AI Search Citations | AEITCH',
-    metaDescription: 'A technical guide to Generative Engine Optimization (GEO). How to optimize architectures and semantic markup to be cited by ChatGPT, Perplexity, and Claude.',
+    seoTitle: 'Generative Engine Optimization: Get Cited by AI Search | AEITCH',
+    metaDescription: 'A technical guide to Generative Engine Optimization (GEO): structure content and markup so ChatGPT, Perplexity and Claude can cite it.',
     publishDate: '2026-11-23',
     readTime: '11 min read',
     authorByline: 'AEITCH Systems & AI Research Pod',
@@ -762,8 +763,8 @@ jobs:
   {
     slug: 'kubernetes-consulting-services-guide',
     title: 'Kubernetes Consulting Services: What to Expect for Single-Cloud and Multi-Cloud Clusters',
-    seoTitle: 'Kubernetes Consulting Guide: Scope, Multi-Cloud & Cost | AEITCH',
-    metaDescription: 'What Kubernetes consulting services cover: cluster design, setup and management, multi-cloud trade-offs, AI workloads, pricing models and questions to ask.',
+    seoTitle: 'Kubernetes Consulting Guide: Scope, Setup & Multi-Cloud | AEITCH',
+    metaDescription: 'What Kubernetes consulting covers: cluster design, setup, multi-cloud trade-offs, AI workloads and the questions to ask before you hire.',
     publishDate: '2026-12-16',
     readTime: '9 min read',
     authorByline: 'AEITCH DevOps & Cloud Pod',

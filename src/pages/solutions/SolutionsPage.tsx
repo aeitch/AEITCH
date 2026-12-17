@@ -51,8 +51,8 @@ export const SolutionsPage: React.FC = () => {
   return (
     <div className="relative min-h-screen bg-black text-white selection:bg-white selection:text-black overflow-hidden select-none">
       <SEOHead
-        title="Strategic Enterprise Software Solutions | AEITCH"
-        description="Discover how AEITCH bridges artificial intelligence, rapid product velocity, cloud infrastructure stability, and bespoke backend engineering into unified digital solutions."
+        title="Engineering Solutions: AI Agents, Cloud, SaaS | AEITCH"
+        description="Purpose-built engineering solutions: AI agent systems, cloud and Kubernetes platforms, low-latency transaction engines and SaaS products."
         canonicalPath="/solutions"
       />
       {/* Top Ambient Glow */}

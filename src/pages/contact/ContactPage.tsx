@@ -579,11 +579,11 @@ export const ContactPage: React.FC = () => {
 
                 {/* Row 3: "What do you need help with?" Button Tile Selector */}
                 <div className="flex flex-col gap-2 pt-1">
-                  <label className="font-body text-[13px] font-medium text-[#a1a1aa]">
+                  <span id="service-select-label" className="font-body text-[13px] font-medium text-[#a1a1aa]">
                     What do you need help with?
-                  </label>
+                  </span>
 
-                  <div className="grid grid-cols-1 w560:grid-cols-2 gap-2.5">
+                  <div role="group" aria-labelledby="service-select-label" className="grid grid-cols-1 w560:grid-cols-2 gap-2.5">
                     {SERVICES.map((srv) => {
                       const isSelected = selectedServiceId === srv.id;
                       const isNotSure = srv.id === 'not-sure';

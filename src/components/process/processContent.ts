@@ -41,7 +41,7 @@ export const processContent: ProcessContentData = {
       number: "03",
       title: "Build",
       description:
-        "Sprint-based development with automated testing, code reviews, and CI/CD pipelines. Weekly demos with working software.",
+        "Sprint-based development with automated testing, code reviews, and CI/CD pipelines. A demo of working software at the end of every 2-week sprint.",
       accentColor: "rgb(255, 156, 170)", // Pink
     },
     {

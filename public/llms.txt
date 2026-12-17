@@ -18,6 +18,9 @@ AEITCH (legally incorporated as AEITCH SMC PVT LTD) is an enterprise software en
 - [Kubernetes Cost Optimization: A Practical FinOps Checklist](https://www.aeitch.com/insights/kubernetes-cost-optimization-finops-checklist): Right-sizing CPU/memory, Karpenter dynamic node pools, and Spot orchestration.
 - [Legacy Modernization: Strangler-Fig Migration](https://www.aeitch.com/insights/legacy-modernization-strangler-fig-migration): Zero-downtime API gateway routing and Change Data Capture (CDC) with Kafka.
 - [Generative Engine Optimization (GEO): AI Search Citations](https://www.aeitch.com/insights/generative-engine-optimization-ai-search): Entity declaration, technical information gain, and LLM answer engine retrieval.
+- [CI/CD Consulting Services: What You Get, How Long It Takes, and How to Choose a Partner](https://www.aeitch.com/insights/ci-cd-consulting-services-guide): Scope, timelines and partner selection for CI/CD engagements.
+- [Kubernetes Consulting Guide: Scope, Setup and Multi-Cloud](https://www.aeitch.com/insights/kubernetes-consulting-services-guide): Cluster design, setup, multi-cloud trade-offs and questions to ask.
+- [How Much Does DevOps Consulting Cost in the USA?](https://www.aeitch.com/insights/devops-consulting-cost-usa): Pricing models, cost drivers and how to compare quotes.
 
 ## Technology Stack Blueprints
 
@@ -36,7 +39,7 @@ AEITCH (legally incorporated as AEITCH SMC PVT LTD) is an enterprise software en
 
 - Legal Name: AEITCH SMC PVT LTD
 - Brand Name: AEITCH
-- Official Website: https://www.aeitch.com
+- Official Website: [www.aeitch.com](https://www.aeitch.com)
 - Inquiries & Support: hello@aeitch.com
 - Direct Telephony / WhatsApp: +92 318 4055723
-- Canonical Sitemap: https://www.aeitch.com/sitemap.xml
+- Canonical Sitemap: [sitemap.xml](https://www.aeitch.com/sitemap.xml)

@@ -299,7 +299,7 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
     },
     relatedReading: [
       { type: 'Guide', title: 'CI/CD Consulting Services: Scope, Timeline & Costs', path: '/insights/ci-cd-consulting-services-guide' },
-      { type: 'Guide', title: 'Kubernetes Consulting Guide: Scope, Multi-Cloud & Cost', path: '/insights/kubernetes-consulting-services-guide' },
+      { type: 'Guide', title: 'Kubernetes Consulting Guide: Scope, Setup & Multi-Cloud', path: '/insights/kubernetes-consulting-services-guide' },
       { type: 'Guide', title: 'DevOps Consulting Cost in the USA: Pricing Guide', path: '/insights/devops-consulting-cost-usa' },
       { type: 'Guide', title: 'Kubernetes Cost Optimization: A Practical FinOps Checklist', path: '/insights/kubernetes-cost-optimization-finops-checklist' },
       { type: 'Blueprint', title: 'Multi-Cloud Kubernetes Deployment & Service Mesh', path: '/stack/kubernetes-multi-cloud-deployment' },

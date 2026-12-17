@@ -42,7 +42,7 @@ export const SERVICE_FAQS: Record<string, FAQItem[]> = {
     {
       question: 'How do you structure the agile sprint communication and deliverable handoffs?',
       answer:
-        'We operate in 2-week sprint cycles with weekly demo sessions, transparent asynchronous Slack/Discord communication, and direct access to senior software architects. Every sprint ends with working code deployed to a staging environment.',
+        'We operate in 2-week sprint cycles with a demo at the end of every sprint, transparent asynchronous Slack/Discord communication, and direct access to senior software architects. Every sprint ends with working code deployed to a staging environment.',
     },
     {
       question: 'Can you scale an existing MVP that is experiencing performance bottlenecks?',

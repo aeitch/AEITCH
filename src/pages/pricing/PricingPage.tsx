@@ -176,8 +176,8 @@ export const PricingPage: React.FC = () => {
   return (
     <div className="relative min-h-screen bg-black text-white selection:bg-white selection:text-black overflow-hidden select-none">
       <SEOHead
-        title="Engagement Models & Engineering Delivery | AEITCH"
-        description="Explore AEITCH engagement models: technical audits, AI proof-of-value pilots, 4-8 week MVP sprints, dedicated engineering pods, and managed LLMOps & SRE."
+        title="Engineering Engagement Models & Pricing Options | AEITCH"
+        description="Compare AEITCH engagement models: technical audits, AI pilots, 4-8 week MVP sprints, dedicated engineering pods and managed SRE. Ask for a scoped quote."
         canonicalPath="/pricing"
       />
 
