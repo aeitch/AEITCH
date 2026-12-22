@@ -223,6 +223,21 @@ export const Footer: React.FC = () => {
               >
                 HF
               </a>
+              <a
+                href="https://techbehemoths.com/company/aeitch"
+                target="_blank"
+                rel="noopener"
+                data-techbehemoths-verification=""
+                className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 hover:border-white/25 transition-all no-underline flex items-center"
+                title="TechBehemoths Verified Profile"
+              >
+                <img
+                  src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg"
+                  alt="TechBehemoths Verification"
+                  className="h-4 w-auto"
+                  loading="lazy"
+                />
+              </a>
             </div>
           </div>
         </div>
