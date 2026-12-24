@@ -1014,4 +1014,134 @@ spec:
       ],
     },
   },
+  {
+    slug: 'mvp-development-cost-usa',
+    title: 'How Much Does MVP Development Cost in the USA? Budgets, Cost Drivers and How to Estimate Yours',
+    seoTitle: 'MVP Development Cost in the USA: Budget Guide | AEITCH',
+    metaDescription: 'What an MVP costs to build in the USA: typical budgets, hourly rates, in-house vs agency, what drives the price and a simple way to estimate your own.',
+    publishDate: '2026-12-24',
+    readTime: '8 min read',
+    authorByline: 'AEITCH Product Engineering Pod',
+    pillarService: {
+      name: 'Product Development & MVP',
+      path: '/services/product-development',
+    },
+    category: 'Product Engineering',
+    summaryBox: {
+      coreTakeaway:
+        'An MVP budget is mostly team size multiplied by weeks. Cut the scope to one core workflow and the weeks shrink, which matters far more than finding a lower hourly rate.',
+      keyPoints: [
+        'Most software projects reviewed on Clutch cost between $10,000 and $49,000, and most firms listed there charge $24 to $49 an hour.',
+        'A US-based developer costs more: the median salary was $135,980 in May 2025 (BLS), before benefits, tools and hiring time.',
+        'The largest cost drivers are the number of user roles and workflows, integrations, platforms and compliance requirements.',
+        'Hosting, third-party services and post-launch changes are separate from the build. Budget for them before you sign.',
+      ],
+    },
+    content: {
+      lead:
+        'Founders usually ask what an MVP costs before they know what the MVP will contain, and that is why quotes for the same idea can differ by a factor of ten. This guide shows the price ranges that directories and US salary data actually report, explains what moves an MVP budget up or down, and gives you a simple way to estimate your own before you talk to any agency.',
+      sections: [
+        {
+          heading: 'What the market data shows',
+          paragraphs: [
+            'Clutch, the B2B review site, reports that software development projects reviewed on its platform mostly cost between $10,000 and $49,000, and that most firms listed there charge between $24 and $49 an hour. Its data on mobile app projects shows a much higher average of about $90,780, because a smaller number of large, multi-month builds pull the average up.',
+            'Rates for US-based agencies sit higher. Agencies listed in the US on DesignRush show average hourly rates from about $20 to well over $100, depending on location and specialisation. Treat any single figure as a range, and read it next to the scope it was quoted for.',
+          ],
+        },
+        {
+          heading: 'Estimate your MVP in three numbers',
+          paragraphs: [
+            'Most MVP quotes come down to the same arithmetic: people × weeks × hours per week × rate. A small team of three, working 40 hours a week for eight weeks, comes to 960 hours. The rate then sets the total:',
+          ],
+          comparisonTable: {
+            headers: ['Blended hourly rate', '960 hours (3 people, 8 weeks)', '1,920 hours (3 people, 16 weeks)'],
+            rows: [
+              ['$40 an hour', '$38,400', '$76,800'],
+              ['$75 an hour', '$72,000', '$144,000'],
+              ['$150 an hour', '$144,000', '$288,000'],
+            ],
+          },
+        },
+        {
+          heading: 'Why the number of weeks matters more than the rate',
+          paragraphs: [
+            'The table shows that doubling the weeks costs as much as doubling the rate. Scope decides the weeks, so the cheapest way to lower an MVP budget is to launch with less: one user role, one core workflow, and only the integrations a first customer cannot work without.',
+            'Our guide on scoping an MVP in four to eight weeks covers how to choose that core workflow without building code you will throw away later.',
+          ],
+        },
+        {
+          heading: 'What drives the price up',
+          paragraphs: [
+            '1. User roles and workflows: an app for one type of user is simpler than a marketplace with buyers, sellers and admins.',
+            '2. Integrations: payments, CRMs, calendars, maps or legacy systems each add design, build and testing work.',
+            '3. Platforms: a web app alone costs less than web plus native iOS and Android apps. Cross-platform frameworks narrow that gap but do not remove it.',
+            '4. Compliance: HIPAA, SOC 2 or financial regulations add security controls, audit logs and documentation from the first sprint.',
+            '5. AI features: model hosting, evaluation and data pipelines add both build effort and running cost.',
+            '6. Design: a custom design system costs more than a clean interface built on an existing component library.',
+          ],
+        },
+        {
+          heading: 'In-house team, freelancers or an agency',
+          paragraphs: [
+            'Each option trades cost against speed and risk. The salary figure below covers pay only; benefits, equipment and recruiting time sit on top of it.',
+          ],
+          comparisonTable: {
+            headers: ['Option', 'What you pay for', 'Works well when', 'Watch out for'],
+            rows: [
+              ['In-house hires', 'Salaries (US median for software developers: $135,980 a year, May 2025) plus benefits and hiring time', 'The product is your long-term core and you can wait to hire', 'Months of recruiting before any code is written'],
+              ['Freelancers', 'Hourly or fixed fees per person', 'Scope is small and someone on your side can manage the work', 'Coordination, gaps in skills and continuity after launch'],
+              ['Agency or product studio', 'A team with design, engineering and project management', 'You need a full team quickly for a defined period', 'Who owns the code, and what happens after handover'],
+            ],
+          },
+        },
+        {
+          heading: 'Costs that sit outside the build quote',
+          paragraphs: [
+            'Hosting and infrastructure: small at MVP scale, but it grows with usage, so ask for an estimate at 10 times your launch traffic.',
+            'Third-party services: email delivery, authentication, payments, maps and AI APIs often charge per use or per month.',
+            'App store accounts: Apple charges $99 a year for its developer program if you publish to the App Store.',
+            'Changes after launch: the point of an MVP is to learn from real users, so keep part of the budget for the changes that feedback will bring.',
+          ],
+        },
+        {
+          heading: 'Questions to ask before you accept a quote',
+          paragraphs: [
+            '1. Which user roles, screens and integrations does this price include, and which are excluded?',
+            '2. How many people are on the team, for how many weeks, and at what rate?',
+            '3. Is the price fixed or hourly, and how are changes in scope handled?',
+            '4. Will the code, cloud accounts and design files belong to us from the first day?',
+            '5. How often will we see working software? AEITCH, for example, demos at the end of every two-week sprint.',
+            'You can see how AEITCH runs MVP engagements on our product development page and compare engagement models on our pricing page.',
+          ],
+        },
+      ],
+      references: [
+        {
+          title: 'Clutch: Software Development Company Pricing Guide',
+          url: 'https://clutch.co/developers/pricing',
+          annotation: 'Typical project budgets and hourly rates for software development firms reviewed on Clutch.',
+        },
+        {
+          title: 'Clutch: How much does app development cost',
+          url: 'https://clutch.co/app-developers/resources/how-much-does-app-development-cost',
+          annotation: 'Average cost and timeline of mobile app development projects reviewed on Clutch.',
+        },
+        {
+          title: 'U.S. Bureau of Labor Statistics: Software Developers, Occupational Outlook Handbook',
+          url: 'https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm',
+          annotation: 'Median annual wage for US software developers, May 2025.',
+        },
+        {
+          title: 'DesignRush: Software development companies in the United States',
+          url: 'https://www.designrush.com/agency/software-development/us',
+          annotation: 'Directory listings with average hourly rates and minimum budgets for US agencies.',
+        },
+        {
+          title: 'Apple Developer Program',
+          url: 'https://developer.apple.com/programs/',
+          annotation: 'Annual membership fee for publishing apps on the App Store.',
+        },
+      ],
+    },
+  },
 ];

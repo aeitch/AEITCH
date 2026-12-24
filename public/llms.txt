@@ -15,6 +15,7 @@ AEITCH (legally incorporated as AEITCH SMC PVT LTD) is an enterprise software en
 - [Private RAG for Enterprises: Architecture and Data-Leakage Controls](https://www.aeitch.com/insights/private-rag-enterprise-architecture): VPC isolation, pgvector HNSW indexing, and document-level ACL projection.
 - [Multi-Agent Workflows: LangGraph vs Custom Orchestrator](https://www.aeitch.com/insights/multi-agent-workflows-langgraph-vs-orchestrator): Cyclic execution graphs, state checkpoints, and latency trade-offs.
 - [How to Scope an MVP in 4-8 Weeks Without Tech Debt](https://www.aeitch.com/insights/scope-mvp-four-eight-weeks-without-tech-debt): Scope discipline, end-to-end type safety, and staging milestones.
+- [How Much Does MVP Development Cost in the USA?](https://www.aeitch.com/insights/mvp-development-cost-usa): Typical MVP budgets, hourly rates, in-house vs agency, cost drivers and a simple estimate.
 - [Kubernetes Cost Optimization: A Practical FinOps Checklist](https://www.aeitch.com/insights/kubernetes-cost-optimization-finops-checklist): Right-sizing CPU/memory, Karpenter dynamic node pools, and Spot orchestration.
 - [Legacy Modernization: Strangler-Fig Migration](https://www.aeitch.com/insights/legacy-modernization-strangler-fig-migration): Zero-downtime API gateway routing and Change Data Capture (CDC) with Kafka.
 - [Generative Engine Optimization (GEO): AI Search Citations](https://www.aeitch.com/insights/generative-engine-optimization-ai-search): Entity declaration, technical information gain, and LLM answer engine retrieval.

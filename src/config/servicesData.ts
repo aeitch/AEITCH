@@ -229,6 +229,7 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
     },
     relatedReading: [
       { type: 'Guide', title: 'How to Scope an MVP in 4-8 Weeks Without Accruing Tech Debt', path: '/insights/scope-mvp-four-eight-weeks-without-tech-debt' },
+      { type: 'Guide', title: 'How Much Does MVP Development Cost in the USA?', path: '/insights/mvp-development-cost-usa' },
       { type: 'Guide', title: 'CI/CD Consulting Services: Scope, Timeline & Costs', path: '/insights/ci-cd-consulting-services-guide' },
       { type: 'Blueprint', title: 'Next.js & TypeScript Enterprise SaaS Architecture', path: '/stack/nextjs-typescript-enterprise-saas' },
       { type: 'Blueprint', title: 'FastAPI Async LLM Proxy & Streaming Gateway', path: '/stack/fastapi-async-llm-gateways' },
