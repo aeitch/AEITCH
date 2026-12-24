@@ -26,7 +26,7 @@ const SERVICE_SEO: Record<string, { title: string; description: string }> = {
   },
   'custom-software': {
     title: 'Custom Software Development Company USA | AEITCH',
-    description: 'Bespoke enterprise backend engineering in Go and Rust. Event-driven architectures, distributed data pipelines, and microservices built for long-term scale.',
+    description: 'Custom software development for US companies: backend systems, APIs, data pipelines and integrations in Go, Rust and TypeScript, built to scale with you.',
   },
 };
 
