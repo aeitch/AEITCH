@@ -1019,7 +1019,7 @@ spec:
     title: 'How Much Does MVP Development Cost in the USA? Budgets, Cost Drivers and How to Estimate Yours',
     seoTitle: 'MVP Development Cost in the USA: Budget Guide | AEITCH',
     metaDescription: 'What an MVP costs to build in the USA: typical budgets, hourly rates, in-house vs agency, what drives the price and a simple way to estimate your own.',
-    publishDate: '2026-12-24',
+    publishDate: '2026-12-27',
     readTime: '8 min read',
     authorByline: 'AEITCH Product Engineering Pod',
     pillarService: {
