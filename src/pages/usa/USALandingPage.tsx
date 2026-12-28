@@ -146,7 +146,11 @@ export const USALandingPage: React.FC = () => {
             </h1>
 
             <p className="font-poppins text-white/75 text-[14.5px] sm:text-[17px] leading-relaxed max-w-[700px]">
-              AEITCH works with US startups and enterprises as a dedicated engineering team: DevOps and cloud first, plus AI automation, product development and custom software, with overlap in US business hours.
+              AEITCH works with US startups and enterprises as a dedicated engineering team: DevOps and cloud first, plus AI automation, product development and{' '}
+              <Link href="/services/custom-software" className="text-white/90 underline decoration-white/30 underline-offset-4 hover:decoration-white/70">
+                custom software
+              </Link>
+              , with overlap in US business hours.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2 w-full sm:w-auto">
