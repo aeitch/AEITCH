@@ -159,7 +159,7 @@ export function getAllRoutes(): RouteDefinition[] {
       path: '/case-studies',
       outputPath: 'case-studies/index.html',
       title: 'Engineering Reference Architectures & Case Studies | AEITCH',
-      description: 'Reference architectures for agentic AI, SaaS, Kubernetes and low-latency backends: design decisions, stacks and target benchmarks.',
+      description: 'AEITCH client projects, our in-house product ParkKaro, reference architectures and product prototypes across DevOps, cloud, AI and software.',
       canonical: 'https://www.aeitch.com/case-studies',
       ogType: 'website',
       isCanonical200: true,
