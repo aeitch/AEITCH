@@ -34,8 +34,190 @@ export interface CaseStudyItem {
 
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
-    slug: 'supportpilot',
+    slug: 'healthcare-utilization-review-fhir-ai',
     caseNumber: 'CASE #1',
+    title: 'Utilization Review Console — FHIR R4, Vertex AI & Cloud Run for a US Healthcare Firm',
+    seoTitle: 'Healthcare FHIR & AI Utilization Review Case Study | AEITCH',
+    metaDescription:
+      'Client case study: a utilization review console for a US healthcare firm, built on HL7 FHIR R4, SMART on FHIR, Vertex AI and Terraform-managed Cloud Run.',
+    service: 'AI Automation',
+    servicePath: '/services/ai-automation',
+    color: '#F7C059',
+    borderColor: 'rgba(247, 192, 89, 0.25)',
+    badge: 'Client Project · US Healthcare',
+    impact: 'FHIR R4 data, a rules-based review engine and AI-drafted narratives, with an append-only audit trail',
+    desc: 'A utilization review console that pulls patient data over HL7 FHIR R4, checks Observation vs. Inpatient status against the CMS 2-Midnight benchmark, and drafts medical-necessity narratives with Vertex AI for physician review.',
+    tech: ['HL7 FHIR R4', 'SMART on FHIR', 'FastAPI', 'React', 'Vertex AI (Gemini)', 'Cloud Run', 'Firestore', 'Terraform'],
+    executiveSummary:
+      'A US healthcare utilization review firm needed a tool that helps reviewers decide whether a patient stay should be billed as Observation or Inpatient, and then document that decision for payers. AEITCH built a full-stack console: a FastAPI backend that reads clinical data over HL7 FHIR R4, a review engine that applies the CMS 2-Midnight benchmark, and an AI step that drafts the medical-necessity narrative for a physician to review. The client is not named, at their request.',
+    challenge: [
+      'Utilization reviewers spend much of their time pulling vitals, labs and treatment details out of the EHR and writing the same kind of justification for every case.',
+      'Any AI in this workflow has to keep a human physician in charge, record every data access and model call, and run on infrastructure the client can audit and switch off.',
+    ],
+    architectureDesign: [
+      'A React console talks to FastAPI services on Google Cloud Run. A FHIR repository adapter reads from the Epic on FHIR sandbox, the Google Cloud Healthcare API or local Synthea test bundles, so the data source can change without touching the review logic.',
+      'The review engine scores severity of illness and intensity of service against the CMS 2-Midnight benchmark. Vertex AI (Gemini) then drafts the narrative behind guardrails, with an Ollama fallback, and every FHIR read, decision and model call is written to an insert-only Firestore audit log with a correlation ID.',
+    ],
+    implementationPhases: [
+      {
+        phase: 'Phase 01',
+        title: 'FHIR Integration & SMART App Launch',
+        details:
+          'Built swappable FHIR R4 adapters for Epic on FHIR, the Cloud Healthcare API and local bundles, and registered the app for SMART on FHIR launch with its own OAuth2 callback.',
+      },
+      {
+        phase: 'Phase 02',
+        title: 'Review Engine & AI Narratives',
+        details:
+          'Encoded the Observation vs. Inpatient rules, added documentation-gap detection, and connected Vertex AI with versioned prompts, output guardrails and a mandatory "requires physician review" notice.',
+      },
+      {
+        phase: 'Phase 03',
+        title: 'Infrastructure, Audit & Quality Gates',
+        details:
+          'Provisioned Cloud Run, Firestore, Secret Manager, storage, logging and networking with Terraform modules, and set up CI that runs linting, type checks and the backend test suite on every change.',
+      },
+    ],
+    safeguards: [
+      'Every AI-drafted narrative is marked as decision support that a physician must review.',
+      'The audit log uses an insert-only IAM policy, so entries cannot be edited or deleted.',
+      'A HIPAA technical-safeguard control map (45 CFR 164.312) documents how each control is met.',
+      'Only synthetic patient data is used outside the client environment.',
+    ],
+    targetBenchmarks: [
+      { label: 'Data Standard', value: 'HL7 FHIR R4' },
+      { label: 'Idle Cost', value: 'Scales to zero' },
+      { label: 'Audit Trail', value: 'Insert-only' },
+      { label: 'Infrastructure', value: '100% Terraform' },
+    ],
+    relatedStack: [
+      { title: 'FastAPI Async LLM Gateways', path: '/stack/fastapi-async-llm-gateways' },
+      { title: 'Terraform Infrastructure Automation', path: '/stack/terraform-infrastructure-automation' },
+    ],
+  },
+  {
+    slug: 'aws-ecs-fargate-terraform',
+    caseNumber: 'CASE #2',
+    title: 'AWS Container Platform — ECS Fargate, Load Balancing & Autoscaling with Terraform',
+    seoTitle: 'AWS ECS Fargate & Terraform DevOps Case Study | AEITCH',
+    metaDescription:
+      'Client case study: a Node.js service moved to AWS ECS Fargate behind an Application Load Balancer, with autoscaling and separate staging and production built in Terraform.',
+    service: 'DevOps & Cloud',
+    servicePath: '/services/devops-cloud',
+    color: '#FF9CAA',
+    borderColor: 'rgba(255, 156, 170, 0.25)',
+    badge: 'Client Project · DevOps',
+    impact: 'Staging and production on ECS Fargate, built from one Terraform codebase',
+    desc: 'Containerised a Node.js application and ran it on AWS ECS Fargate across two availability zones, behind an Application Load Balancer, with CPU and memory autoscaling and identical staging and production environments.',
+    tech: ['AWS ECS Fargate', 'Application Load Balancer', 'Amazon ECR', 'Amazon VPC', 'CloudWatch', 'IAM', 'Terraform', 'Docker'],
+    executiveSummary:
+      'A client running a Node.js application needed a container platform on AWS that could scale with traffic and keep staging and production in step. AEITCH wrote the whole environment in Terraform: networking, container registry, ECS Fargate service, load balancer, logging and autoscaling, so each environment is created from the same code with its own variables file.',
+    challenge: [
+      'Staging and production had been set up by hand, so they drifted apart and every change carried risk.',
+      'The application needed to stay available during traffic spikes and deployments without anyone managing servers.',
+    ],
+    architectureDesign: [
+      'A dedicated VPC spans two availability zones, with public subnets for the load balancer and NAT gateway and private subnets for the containers. Images are stored in Amazon ECR and the ECS service runs on Fargate, so there are no EC2 instances to patch.',
+      'An Application Load Balancer with HTTP and HTTPS listeners routes traffic to the service through a health-checked target group. Application Auto Scaling target-tracking policies add or remove tasks based on CPU and memory, and container logs go to CloudWatch.',
+    ],
+    implementationPhases: [
+      {
+        phase: 'Phase 01',
+        title: 'Network & Registry Baseline',
+        details:
+          'Defined the VPC, public and private subnets across two availability zones, internet and NAT gateways, route tables, security groups and an ECR repository per environment.',
+      },
+      {
+        phase: 'Phase 02',
+        title: 'ECS Fargate Service & Load Balancer',
+        details:
+          'Created the ECS cluster, Fargate task definition and service running two tasks by default, wired to the load balancer target group with health checks and least-privilege IAM execution roles.',
+      },
+      {
+        phase: 'Phase 03',
+        title: 'Autoscaling & Environment Parity',
+        details:
+          'Added CPU and memory target-tracking autoscaling and split configuration into staging and production variable files, so both environments are built from the same Terraform modules.',
+      },
+    ],
+    safeguards: [
+      'Containers run in private subnets; only the load balancer is public.',
+      'Health checks remove failing tasks from the load balancer automatically.',
+      'Staging and production differ only in their variable files, which keeps them consistent.',
+    ],
+    targetBenchmarks: [
+      { label: 'Compute', value: 'ECS Fargate' },
+      { label: 'Availability Zones', value: '2' },
+      { label: 'Scaling Trigger', value: 'CPU & Memory' },
+      { label: 'Environments', value: 'Staging + Production' },
+    ],
+    relatedStack: [
+      { title: 'Terraform Infrastructure Automation', path: '/stack/terraform-infrastructure-automation' },
+    ],
+  },
+  {
+    slug: 'parkkaro',
+    caseNumber: 'CASE #3',
+    title: 'ParkKaro — Peer-to-Peer Parking Marketplace (AEITCH In-House Product)',
+    seoTitle: 'ParkKaro: In-House Parking Marketplace Case Study | AEITCH',
+    metaDescription:
+      'How AEITCH built ParkKaro, its own parking marketplace: a NestJS and PostGIS API, a Flutter app, a React admin panel and a Cloud Run deployment on Google Cloud.',
+    service: 'Product Development',
+    servicePath: '/services/product-development',
+    color: '#76E3DC',
+    borderColor: 'rgba(118, 227, 220, 0.25)',
+    badge: 'In-House Product',
+    impact: 'From specification to an Android app on Google Play, with its own API, admin panel and cloud platform',
+    desc: 'ParkKaro lets property owners in Pakistan rent out unused parking spaces and lets drivers find, book and pay for them from their phone. AEITCH designed, built and runs the whole product.',
+    tech: ['NestJS', 'PostgreSQL + PostGIS', 'Prisma', 'Redis & BullMQ', 'Socket.IO', 'Flutter', 'React', 'Google Cloud Run', 'Firebase'],
+    executiveSummary:
+      'ParkKaro is AEITCH’s own product: a peer-to-peer parking marketplace for Pakistan, launched in Karachi, Lahore and Islamabad, with the Android app live on Google Play. We built every layer ourselves, from the product specification to the API, the mobile app, the admin panel and the cloud infrastructure, which is the same process we follow for client MVPs.',
+    challenge: [
+      'Drivers in Pakistan’s large cities lose time looking for parking, while many driveways, garages and plots sit empty and earn nothing.',
+      'A marketplace like this only works if both sides trust it, so it needed verified users, secure check-in, clear pricing and local payment methods such as JazzCash and EasyPaisa.',
+    ],
+    architectureDesign: [
+      'A NestJS API with Prisma on PostgreSQL and PostGIS handles spaces, location search, bookings, payments, reviews and disputes. Redis and BullMQ run background jobs, Socket.IO pushes live updates, Firebase handles notifications and app integrity checks, and images upload straight to Google Cloud Storage through signed URLs.',
+      'The API is built with Cloud Build, stored in Artifact Registry and served from Cloud Run behind a global HTTPS load balancer with a managed certificate. Drivers and hosts use a Flutter app with live Google Maps, QR and OTP check-in and a wallet; the team manages the marketplace from a React admin panel.',
+    ],
+    implementationPhases: [
+      {
+        phase: 'Phase 01',
+        title: 'Specification & Core API',
+        details:
+          'Wrote the product and technical specification, then built the NestJS API with rate limiting, environment validation, role-based access, a consistent response format and error filters that never leak database details.',
+      },
+      {
+        phase: 'Phase 02',
+        title: 'Admin Panel & Cloud Platform',
+        details:
+          'Built the React admin panel and set up the Google Cloud project, Cloud Build pipeline, Cloud Run service and load balancer for the API.',
+      },
+      {
+        phase: 'Phase 03',
+        title: 'Flutter App in Sprints',
+        details:
+          'Delivered the mobile app over eight sprints: sign-up and authentication, the booking loop, host verification, live maps, QR check-in, a four-photo vehicle audit and the wallet, followed by release builds for Android.',
+      },
+    ],
+    safeguards: [
+      'Global rate limiting, Helmet security headers and strict input validation on every endpoint.',
+      'Guest check-in is confirmed by QR code with an OTP fallback, and hosts photograph the vehicle at check-in.',
+      'Booking logic is covered by automated tests, including locking and idempotency checks.',
+    ],
+    targetBenchmarks: [
+      { label: 'Launch Cities', value: 'Karachi, Lahore, Islamabad' },
+      { label: 'Mobile App', value: 'Android on Google Play' },
+      { label: 'Location Search', value: 'PostGIS' },
+      { label: 'Hosting', value: 'Google Cloud Run' },
+    ],
+    relatedStack: [
+      { title: 'Next.js & TypeScript Enterprise SaaS', path: '/stack/nextjs-typescript-enterprise-saas' },
+    ],
+  },
+  {
+    slug: 'supportpilot',
+    caseNumber: 'CASE #4',
     title: 'Support Pilot — Enterprise Agentic Support Architecture',
     seoTitle: 'Support Pilot: Enterprise Agentic AI Case Study | AEITCH',
     metaDescription:
@@ -97,7 +279,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   },
   {
     slug: 'finscale',
-    caseNumber: 'CASE #2',
+    caseNumber: 'CASE #5',
     title: 'FinScale — Institutional Liquidity Dashboard',
     seoTitle: 'FinScale: Institutional Liquidity Dashboard Study | AEITCH',
     metaDescription:
@@ -158,7 +340,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   },
   {
     slug: 'cloudpulse',
-    caseNumber: 'CASE #3',
+    caseNumber: 'CASE #6',
     title: 'CloudPulse — Multi-Region Kubernetes Migration',
     seoTitle: 'CloudPulse: Multi-Region Kubernetes Migration Study | AEITCH',
     metaDescription:
@@ -220,7 +402,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   },
   {
     slug: 'transactcore',
-    caseNumber: 'CASE #4',
+    caseNumber: 'CASE #7',
     title: 'TransactCore — Low-Latency Order Processing Engine',
     seoTitle: 'TransactCore: Low-Latency Order Engine Case Study | AEITCH',
     metaDescription:
