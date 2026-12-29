@@ -101,7 +101,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     title: 'AWS Container Platform — ECS Fargate, Load Balancing & Autoscaling with Terraform',
     seoTitle: 'AWS ECS Fargate & Terraform DevOps Case Study | AEITCH',
     metaDescription:
-      'Client case study: a Node.js service moved to AWS ECS Fargate behind an Application Load Balancer, with autoscaling and separate staging and production built in Terraform.',
+      'Client case study: a Node.js service on AWS ECS Fargate behind a load balancer, with autoscaling and separate staging and production, all built in Terraform.',
     service: 'DevOps & Cloud',
     servicePath: '/services/devops-cloud',
     color: '#FF9CAA',
