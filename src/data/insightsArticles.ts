@@ -1144,4 +1144,141 @@ spec:
       ],
     },
   },
+  {
+    slug: 'how-to-choose-devops-consulting-company',
+    title: 'How to Choose a DevOps Consulting Company: A Practical Checklist',
+    seoTitle: 'How to Choose a DevOps Consulting Company: Checklist | AEITCH',
+    metaDescription: 'A practical checklist for choosing a DevOps consulting company: who does the work, who owns the code, security, proof of delivery, metrics and red flags.',
+    publishDate: '2026-12-30',
+    readTime: '8 min read',
+    authorByline: 'AEITCH DevOps & Cloud Pod',
+    pillarService: {
+      name: 'DevOps Consulting & Cloud',
+      path: '/services/devops-cloud',
+    },
+    category: 'DevOps & Delivery Engineering',
+    summaryBox: {
+      coreTakeaway:
+        'Choose a DevOps partner on evidence: the engineers who will do the work, written ownership of everything they build, verifiable past delivery, and agreed metrics for success. A polished sales process tells you little about any of these.',
+      keyPoints: [
+        'Meet the engineers who will actually work on your systems, not only the sales team.',
+        'Everything built for you should live in your own cloud accounts and code repositories from day one.',
+        'Check reviews where they are verified, and ask for references from projects like yours.',
+        'Agree up front how success will be measured, for example with DORA’s software delivery metrics.',
+      ],
+    },
+    content: {
+      lead:
+        'Most DevOps partners look alike on their websites: the same cloud logos, the same promise of faster releases. The differences show up later, in who does the work, who owns what was built, and what happens when something breaks. This checklist covers the questions that separate a strong partner from a risky one, so you can compare proposals on substance before you sign.',
+      sections: [
+        {
+          heading: '1. Be clear about what you need first',
+          paragraphs: [
+            'Before you contact anyone, write down the problem in one paragraph: what is slow, fragile or expensive today, and what good looks like in six months. A partner can only quote accurately against a clear scope, and you can only compare quotes that answer the same question.',
+            'Decide which kind of engagement you want. A defined project, such as a CI/CD rollout or a cloud migration, suits a fixed-scope quote. Ongoing operations and on-call support suit a monthly arrangement. Many teams start with a short paid assessment, which also shows you how the partner works before you commit to more.',
+          ],
+        },
+        {
+          heading: '2. Meet the engineers, not only the sales team',
+          paragraphs: [
+            'Ask who will work on your systems day to day, and ask to speak with them before you sign. A good engineer can explain how they would approach your problem, what they would check first and what they would not change. If the people on the call cannot answer technical questions, find out who can.',
+            'Cloud and Kubernetes certifications show that someone has studied a platform. They do not show that they have run it in production. Ask instead about a recent incident they handled, a migration that went wrong and what they changed afterwards.',
+          ],
+        },
+        {
+          heading: '3. Make sure you own everything that is built',
+          paragraphs: [
+            'Infrastructure, pipelines and configuration should be written as code and stored in your own repositories, and every resource should run in cloud accounts that you own and pay for. This is the single most important protection against lock-in: if the relationship ends, you keep a working system.',
+            'Ask how access will work. A good partner uses individual accounts with only the permissions each person needs, never shared root credentials, and removes access when the engagement ends. Ask for documentation and a handover session to be part of the price, not an extra.',
+          ],
+        },
+        {
+          heading: '4. Check proof of delivery properly',
+          paragraphs: [
+            'Reviews are most useful where a third party checks them. Clutch, for example, says a human editor checks every review for conflicts of interest and signs of falsified information before it is published. Read the full reviews rather than the star rating, and look for projects similar to yours in size and technology.',
+            'Ask for one or two references you can call, and for case studies that describe the starting point, the work and the result in specific terms. Vague case studies with large percentages and no detail tell you very little.',
+          ],
+        },
+        {
+          heading: '5. Ask how security and compliance are handled',
+          paragraphs: [
+            'Ask how secrets are stored, how changes to production are reviewed and approved, and how you will be told about a security issue. The answers should be specific: named tools, a clear review process and a contact who is responsible.',
+            'If you need compliance, be precise about it. SOC 2 is an attestation report issued by an independent CPA firm, not a certificate, so ask whether the partner has a report of its own or will help you prepare for yours. If your systems hold US patient data, the partner will usually need to sign a business associate agreement under HIPAA before they touch it.',
+          ],
+        },
+        {
+          heading: '6. Agree how success will be measured',
+          paragraphs: [
+            'DevOps work should change numbers you can see. DORA, the long-running research programme on software delivery, tracks change lead time, deployment frequency, change fail rate and how long it takes to recover from a failed deployment. Ask the partner to record your starting values and report on them as the work goes on.',
+            'Cost is the other number to watch. If part of the goal is a lower cloud bill, agree how savings will be measured and over what period, so that both sides judge the result the same way.',
+          ],
+        },
+        {
+          heading: '7. Check how you will work together',
+          paragraphs: [
+            'Find out how often you will see working results, how progress is reported and who to call when something urgent happens. Regular demos, for example at the end of every two-week sprint, make problems visible early.',
+            'If the partner is in another time zone, ask how many working hours overlap with yours and how out-of-hours incidents are covered. A few hours of overlap each day is usually enough for planning and reviews, provided on-call responsibilities are written down.',
+          ],
+        },
+        {
+          heading: 'Green flags and red flags',
+          paragraphs: [
+            'Use this table when you compare proposals side by side.',
+          ],
+          comparisonTable: {
+            headers: ['Area', 'Green flag', 'Red flag'],
+            rows: [
+              ['People', 'You meet the engineers who will do the work', 'Only sales staff join the calls'],
+              ['Ownership', 'Code and infrastructure live in your accounts from day one', 'The partner hosts everything in its own accounts'],
+              ['Access', 'Individual, least-privilege accounts that are removed at the end', 'Shared admin or root credentials'],
+              ['Proof', 'Verified reviews, callable references and specific case studies', 'Large claimed results with no detail or references'],
+              ['Scope', 'A written list of deliverables and exclusions', 'A single price with no breakdown'],
+              ['Measurement', 'Baseline metrics agreed before work starts', 'Success described only as faster or better'],
+              ['Handover', 'Documentation and training included in the price', 'Handover offered as an extra later'],
+            ],
+          },
+        },
+        {
+          heading: 'Questions to ask before you sign',
+          paragraphs: [
+            '1. Who exactly will work on our systems, and can we speak with them now?',
+            '2. Will all code and infrastructure live in our accounts and repositories from the first day?',
+            '3. How will access be granted, reviewed and removed?',
+            '4. Can we speak with a client whose project was similar to ours?',
+            '5. Which metrics will you report, and what are our starting values?',
+            '6. What is included, what is excluded, and how are changes in scope priced?',
+            '7. What happens to support and documentation after handover?',
+            'For budgeting, see our guide on DevOps consulting cost in the USA. To see how AEITCH approaches this work, visit our DevOps consulting page.',
+          ],
+        },
+      ],
+      references: [
+        {
+          title: 'DORA: Software delivery performance metrics',
+          url: 'https://dora.dev/guides/dora-metrics-four-keys/',
+          annotation: 'Definitions of change lead time, deployment frequency, change fail rate and failed deployment recovery time.',
+        },
+        {
+          title: 'Clutch: Methodology',
+          url: 'https://clutch.co/methodology',
+          annotation: 'How Clutch checks reviews before publishing them.',
+        },
+        {
+          title: 'AICPA: SOC 2 for service organizations',
+          url: 'https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2',
+          annotation: 'What a SOC 2 examination and report cover.',
+        },
+        {
+          title: 'U.S. HHS: Business associate contracts',
+          url: 'https://www.hhs.gov/hipaa/for-professionals/covered-entities/sample-business-associate-agreement-provisions/index.html',
+          annotation: 'When a vendor handling patient data needs a business associate agreement.',
+        },
+        {
+          title: 'AWS Well-Architected Framework: Security Pillar',
+          url: 'https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html',
+          annotation: 'Guidance on least-privilege access and identity management.',
+        },
+      ],
+    },
+  },
 ];

@@ -299,6 +299,7 @@ export const SERVICES_CONFIG: Record<string, ServiceDetail> = {
       href: '/case-studies/cloudpulse',
     },
     relatedReading: [
+      { type: 'Guide', title: 'How to Choose a DevOps Consulting Company: A Practical Checklist', path: '/insights/how-to-choose-devops-consulting-company' },
       { type: 'Guide', title: 'CI/CD Consulting Services: Scope, Timeline & Costs', path: '/insights/ci-cd-consulting-services-guide' },
       { type: 'Guide', title: 'Kubernetes Consulting Guide: Scope, Setup & Multi-Cloud', path: '/insights/kubernetes-consulting-services-guide' },
       { type: 'Guide', title: 'DevOps Consulting Cost in the USA: Pricing Guide', path: '/insights/devops-consulting-cost-usa' },

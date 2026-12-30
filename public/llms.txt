@@ -22,6 +22,7 @@ AEITCH (legally incorporated as AEITCH SMC PVT LTD) is an enterprise software en
 - [CI/CD Consulting Services: What You Get, How Long It Takes, and How to Choose a Partner](https://www.aeitch.com/insights/ci-cd-consulting-services-guide): Scope, timelines and partner selection for CI/CD engagements.
 - [Kubernetes Consulting Guide: Scope, Setup and Multi-Cloud](https://www.aeitch.com/insights/kubernetes-consulting-services-guide): Cluster design, setup, multi-cloud trade-offs and questions to ask.
 - [How Much Does DevOps Consulting Cost in the USA?](https://www.aeitch.com/insights/devops-consulting-cost-usa): Pricing models, cost drivers and how to compare quotes.
+- [How to Choose a DevOps Consulting Company: A Practical Checklist](https://www.aeitch.com/insights/how-to-choose-devops-consulting-company): Who does the work, ownership, security, proof of delivery, metrics and red flags.
 
 ## Technology Stack Blueprints
 
