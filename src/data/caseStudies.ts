@@ -394,7 +394,8 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       { label: 'Node Scaling', value: 'Karpenter Spot/On-Demand' },
       { label: 'Observability', value: 'SLO Telemetry' },
     ],
-    relatedStack: [
+    relatedStack: [
+      { title: 'Kubernetes Consulting Guide', path: '/insights/kubernetes-consulting-services-guide' },
       { title: 'Multi-Cloud Kubernetes Deployment', path: '/stack/kubernetes-multi-cloud-deployment' },
       { title: 'Terraform Infrastructure Automation', path: '/stack/terraform-infrastructure-automation' },
       { title: 'ArgoCD GitOps Continuous Delivery', path: '/stack/argocd-gitops-continuous-delivery' },
